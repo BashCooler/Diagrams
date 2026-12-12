@@ -1,0 +1,16 @@
+; Fri Dec 11 19:45:53 YEKT 2026
+; 
+;+ (version "3.4.8")
+;+ (build "Build 629")
+
+([Fireman_Class0] of  Objective
+
+	(description "Потушить компьютер"))
+
+([Fireman_Class1] of  Objective
+
+	(description "Выключить питание"))
+
+([Fireman_Class29] of  LevelState
+
+	(level_name "Аудитория 112"))

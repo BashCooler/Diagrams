@@ -1,0 +1,172 @@
+; Fri Dec 11 19:45:53 YEKT 2026
+; 
+;+ (version "3.4.8")
+;+ (build "Build 629")
+
+
+(defclass %3ACLIPS_TOP_LEVEL_SLOT_CLASS "Fake class to save top-level slot information"
+	(is-a USER)
+	(role abstract)
+	(multislot objectives
+		(type INSTANCE)
+;+		(allowed-classes Objective)
+		(create-accessor read-write))
+	(single-slot hp
+		(type FLOAT)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot player
+		(type INSTANCE)
+;+		(allowed-classes Player)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot alarm_button
+		(type INSTANCE)
+;+		(allowed-classes Button)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot description
+		(type STRING)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot pressed
+		(type SYMBOL)
+		(allowed-values FALSE TRUE)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot level_state
+		(type INSTANCE)
+;+		(allowed-classes LevelStateBase)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot game_manager
+		(type INSTANCE)
+;+		(allowed-classes GameManager)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot Fireman_Class20
+		(type STRING)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot completed
+		(type SYMBOL)
+		(allowed-values FALSE TRUE)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot level_name
+		(type STRING)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot lashResult
+		(type INSTANCE)
+;+		(allowed-classes Result)
+;+		(cardinality 1 1)
+		(create-accessor read-write))
+	(single-slot resource
+		(type FLOAT)
+		(default 100.0)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot result_text
+		(type STRING)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot completed_at
+		(type FLOAT)
+;+		(cardinality 0 1)
+		(create-accessor read-write)))
+
+(defclass Result
+	(is-a USER)
+	(role concrete)
+	(single-slot result_text
+		(type STRING)
+;+		(cardinality 0 1)
+		(create-accessor read-write)))
+
+(defclass Objective
+	(is-a USER)
+	(role concrete)
+	(single-slot completed
+		(type SYMBOL)
+		(allowed-values FALSE TRUE)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot completed_at
+		(type FLOAT)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot description
+		(type STRING)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass GameManager
+	(is-a USER)
+	(role concrete)
+	(single-slot lashResult
+		(type INSTANCE)
+;+		(allowed-classes Result)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass LevelStateBase
+	(is-a USER)
+	(role abstract)
+	(multislot objectives
+		(type INSTANCE)
+;+		(allowed-classes Objective)
+		(create-accessor read-write)))
+
+(defclass LevelState
+	(is-a LevelStateBase)
+	(role concrete)
+	(single-slot level_name
+		(type STRING)
+;+		(cardinality 0 1)
+		(create-accessor read-write)))
+
+(defclass LevelManagerBase
+	(is-a USER)
+	(role abstract)
+	(single-slot level_state
+		(type INSTANCE)
+;+		(allowed-classes LevelStateBase)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot game_manager
+		(type INSTANCE)
+;+		(allowed-classes GameManager)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass LevelManager
+	(is-a LevelManagerBase)
+	(role concrete)
+	(single-slot player
+		(type INSTANCE)
+;+		(allowed-classes Player)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot alarm_button
+		(type INSTANCE)
+;+		(allowed-classes Button)
+;+		(cardinality 0 1)
+		(create-accessor read-write)))
+
+(defclass Button
+	(is-a USER)
+	(role concrete)
+	(single-slot pressed
+		(type SYMBOL)
+		(allowed-values FALSE TRUE)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))
+
+(defclass Player
+	(is-a USER)
+	(role concrete)
+	(single-slot hp
+		(type FLOAT)
+;+		(cardinality 1 1)
+		(create-accessor read-write)))

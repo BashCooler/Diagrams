@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE TOUCHGRAPH_LB [
+
+<!ELEMENT TOUCHGRAPH_LB (NODESET, EDGESET, PARAMETERS)>
+<!ELEMENT NODESET (NODE+)>
+<!ELEMENT EDGESET (EDGE*)>
+<!ELEMENT PARAMETERS (PARAM*)>
+
+<!ELEMENT NODE (NODE_LOCATION?, NODE_LABEL?, NODE_URL?, NODE_HINT?)>
+
+<!ELEMENT NODE_LABEL EMPTY>
+<!ELEMENT NODE_URL EMPTY>
+<!ELEMENT NODE_HINT EMPTY>
+
+<!ATTLIST TOUCHGRAPH_LB
+  version CDATA #REQUIRED >
+
+<!ATTLIST NODE
+  nodeID CDATA #REQUIRED >
+
+<!ATTLIST NODE_LOCATION
+  visible CDATA #IMPLIED
+  x CDATA #IMPLIED
+  y CDATA #IMPLIED >
+
+<!ATTLIST NODE_LABEL
+  label CDATA #REQUIRED 
+  shape CDATA #IMPLIED
+  backColor CDATA #IMPLIED 
+  textColor CDATA #IMPLIED
+  fontSize CDATA #IMPLIED >
+
+<!ATTLIST NODE_URL 
+  url CDATA #REQUIRED 
+  urlIsLocal CDATA #IMPLIED 
+  urlIsXML CDATA #IMPLIED >
+
+<!ATTLIST NODE_HINT 
+  hint CDATA #REQUIRED 
+  height CDATA #IMPLIED 
+  width CDATA #IMPLIED 
+  isHTML CDATA #IMPLIED >  
+
+<!ELEMENT EDGE EMPTY>
+
+<!ATTLIST EDGE
+  fromID CDATA #REQUIRED
+  toID CDATA #REQUIRED 
+  length CDATA #IMPLIED 
+  color CDATA #IMPLIED 
+  type CDATA #IMPLIED
+  visible CDATA #IMPLIED >
+
+<!ELEMENT PARAM EMPTY>
+
+<!ATTLIST PARAM
+  name CDATA #REQUIRED
+  value CDATA #REQUIRED >
+]>
+<TOUCHGRAPH_LB version="1.4">
+    <NODESET/>
+    <EDGESET/>
+    <PARAMETERS>
+        <PARAM name="SLOT:::game_manager:::Changed" value="false"/>
+        <PARAM name="CLS:::LevelStateBase:::Color" value="-1"/>
+        <PARAM name="clsBOLD" value="true"/>
+        <PARAM name="maxExpEdgIndex" value="3"/>
+        <PARAM name="SLOT:::alarm_button:::Show" value="true"/>
+        <PARAM name="clsITLC" value="false"/>
+        <PARAM name="SLOT:::alarm_button:::Color" value="-16777040"/>
+        <PARAM name="sys" value="false"/>
+        <PARAM name="CLS:::LevelState:::Changed" value="false"/>
+        <PARAM name="SLOT:::lashResult:::Show" value="true"/>
+        <PARAM name="SLOT:::level_state:::Show" value="true"/>
+        <PARAM name="SLOT:::player:::Changed" value="false"/>
+        <PARAM name="speed" value="1"/>
+        <PARAM name="CLS:::Objective:::Color" value="-1"/>
+        <PARAM name="SLOT:::lashResult:::Changed" value="false"/>
+        <PARAM name="CLS:::Result:::Changed" value="false"/>
+        <PARAM name="backlinks" value="true"/>
+        <PARAM name="SLOT:::player:::Show" value="true"/>
+        <PARAM name="radius" value="2"/>
+        <PARAM name="edgTXT" value="false"/>
+        <PARAM name="ins" value="true"/>
+        <PARAM name="edgBC" value="-16777040"/>
+        <PARAM name="SLOT:::objectives:::Color" value="-16777040"/>
+        <PARAM name="SLOT:::game_manager:::Show" value="true"/>
+        <PARAM name="rotateSB" value="0"/>
+        <PARAM name="clsslt" value="true"/>
+        <PARAM name="insBOLD" value="true"/>
+        <PARAM name="edgTC" value="-16777040"/>
+        <PARAM name="CLS:::LevelManager:::Color" value="-1"/>
+        <PARAM name="insITLC" value="false"/>
+        <PARAM name="sysslt" value="false"/>
+        <PARAM name="CLS:::Player:::Changed" value="false"/>
+        <PARAM name="insBC" value="-1"/>
+        <PARAM name="SLOT:::game_manager:::Color" value="-16777040"/>
+        <PARAM name="hyperSB" value="0"/>
+        <PARAM name="insTC" value="-10092442"/>
+        <PARAM name="clsBC" value="-1"/>
+        <PARAM name="CLS:::LevelManager:::Changed" value="false"/>
+        <PARAM name="edgFS" value="10"/>
+        <PARAM name="edgLW" value="20"/>
+        <PARAM name="clsTC" value="-10138103"/>
+        <PARAM name="CLS:::LevelState:::Color" value="-1"/>
+        <PARAM name="CLS:::LevelManagerBase:::Color" value="-1"/>
+        <PARAM name="SLOT:::level_state:::Changed" value="false"/>
+        <PARAM name="edgBOLD" value="true"/>
+        <PARAM name="insFS" value="12"/>
+        <PARAM name="insLW" value="25"/>
+        <PARAM name="CLS:::GameManager:::Changed" value="false"/>
+        <PARAM name="edgITLC" value="false"/>
+        <PARAM name="CLS:::GameManager:::Color" value="-1"/>
+        <PARAM name="clsFS" value="12"/>
+        <PARAM name="cls" value="true"/>
+        <PARAM name="clsLW" value="25"/>
+        <PARAM name="CLS:::Player:::Color" value="-1"/>
+        <PARAM name="zoomSB" value="-7"/>
+        <PARAM name="SLOT:::alarm_button:::Changed" value="false"/>
+        <PARAM name="CLS:::Button:::Changed" value="false"/>
+        <PARAM name="sup" value="true"/>
+        <PARAM name="CLS:::LevelStateBase:::Changed" value="false"/>
+        <PARAM name="SLOT:::level_state:::Color" value="-16777040"/>
+        <PARAM name="CLS:::Result:::Color" value="-1"/>
+        <PARAM name="SlotsCheckBoxState" value="false"/>
+        <PARAM name="SLOT:::objectives:::Changed" value="false"/>
+        <PARAM name="sub" value="true"/>
+        <PARAM name="SLOT:::objectives:::Show" value="true"/>
+        <PARAM name="sysclt" value="false"/>
+        <PARAM name="SLOT:::player:::Color" value="-16777040"/>
+        <PARAM name="CLS:::Button:::Color" value="-1"/>
+        <PARAM name="CLS:::LevelManagerBase:::Changed" value="false"/>
+        <PARAM name="SLOT:::lashResult:::Color" value="-16777040"/>
+        <PARAM name="maxEdgIndex" value="3"/>
+        <PARAM name="CLS:::Objective:::Changed" value="false"/>
+    </PARAMETERS>
+</TOUCHGRAPH_LB>
