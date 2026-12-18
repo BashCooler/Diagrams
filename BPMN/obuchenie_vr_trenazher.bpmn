@@ -51,7 +51,6 @@
     <bpmn:endEvent id="M_end" name="Обучение сотрудника завершено">
       <bpmn:incoming>m6</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:dataStoreReference id="M_d1" name="Задания" dataStoreRef="DS_tasks" />
     <bpmn:dataStoreReference id="M_d5" name="Результаты обучения" dataStoreRef="DS_results" />
     <bpmn:task id="M_t1" name="Сформировать задание на обучение">
       <bpmn:incoming>m7</bpmn:incoming>
@@ -81,6 +80,7 @@
       <bpmn:incoming>m2</bpmn:incoming>
       <bpmn:outgoing>m3</bpmn:outgoing>
     </bpmn:task>
+    <bpmn:dataStoreReference id="M_d1" name="Задания" dataStoreRef="DS_tasks" />
   </bpmn:process>
   <bpmn:process id="Process_I" name="Инструктор" isExecutable="false">
     <bpmn:exclusiveGateway id="I_gw" name="Требуется повторное прохождение?">
@@ -126,165 +126,45 @@
     </bpmn:task>
   </bpmn:process>
   <bpmn:process id="Process_S" name="VR-тренажёр (информационная система)" isExecutable="false">
-    <bpmn:laneSet id="LaneSet_S">
-      <bpmn:lane id="Lane_A1" name="A1 Управление обучением">
-        <bpmn:flowNodeRef>G1</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>G2</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>G3</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>S2</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>S3</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T_ok</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T_fail</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T_hp</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T_time</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>S4</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>S_start</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>S1</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_A2" name="A2 Визуализация и взаимодействие">
-        <bpmn:flowNodeRef>EBG</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Tm</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Am</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>B1</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>B3</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>B4</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_A3" name="A3 Оценка и результаты">
-        <bpmn:flowNodeRef>Thr</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>C_end</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>C1</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>C2</bpmn:flowNodeRef>
-      </bpmn:lane>
-    </bpmn:laneSet>
-    <bpmn:dataObject id="DO_concl" name="Заключение о результатах обучения" />
-    <bpmn:eventBasedGateway id="EBG">
-      <bpmn:incoming>s4</bpmn:incoming>
-      <bpmn:incoming>s21</bpmn:incoming>
-      <bpmn:outgoing>s5</bpmn:outgoing>
-      <bpmn:outgoing>s6</bpmn:outgoing>
-    </bpmn:eventBasedGateway>
-    <bpmn:intermediateCatchEvent id="Tm" name="Время тренировки истекло">
-      <bpmn:incoming>s5</bpmn:incoming>
-      <bpmn:outgoing>s17</bpmn:outgoing>
-      <bpmn:timerEventDefinition id="Tm_ted" />
-    </bpmn:intermediateCatchEvent>
-    <bpmn:intermediateCatchEvent id="Am" name="Действия сотрудника">
-      <bpmn:incoming>s6</bpmn:incoming>
-      <bpmn:outgoing>s7</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="Am_med" messageRef="Msg_actions" />
-    </bpmn:intermediateCatchEvent>
-    <bpmn:exclusiveGateway id="G1" name="Какое событие?">
-      <bpmn:incoming>s9</bpmn:incoming>
-      <bpmn:outgoing>s10</bpmn:outgoing>
-      <bpmn:outgoing>s11</bpmn:outgoing>
-      <bpmn:outgoing>s12</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:exclusiveGateway id="G2">
-      <bpmn:incoming>s13</bpmn:incoming>
-      <bpmn:incoming>s14</bpmn:incoming>
-      <bpmn:incoming>s15</bpmn:incoming>
-      <bpmn:incoming>s16</bpmn:incoming>
-      <bpmn:outgoing>s18</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:exclusiveGateway id="G3" name="Тренировка завершена?">
-      <bpmn:incoming>s19</bpmn:incoming>
-      <bpmn:outgoing>s20</bpmn:outgoing>
-      <bpmn:outgoing>s22</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:intermediateThrowEvent id="Thr" name="Сообщить об окончании тренировки">
-      <bpmn:incoming>s22</bpmn:incoming>
-      <bpmn:outgoing>s23</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="Thr_med" messageRef="Msg_finish" />
-    </bpmn:intermediateThrowEvent>
-    <bpmn:endEvent id="C_end" name="Заключение передано инструктору">
-      <bpmn:incoming>s25</bpmn:incoming>
-      <bpmn:messageEventDefinition id="C_end_med" messageRef="Msg_concl" />
-    </bpmn:endEvent>
-    <bpmn:dataStoreReference id="S_d3b" name="Состояние тренировки" dataStoreRef="DS_state" />
-    <bpmn:dataStoreReference id="S_d4a" name="Журнал действий" dataStoreRef="DS_log" />
-    <bpmn:dataStoreReference id="S_d4b" name="Журнал действий" dataStoreRef="DS_log" />
-    <bpmn:dataStoreReference id="S_d5" name="Результаты обучения" dataStoreRef="DS_results" />
-    <bpmn:dataObjectReference id="DOC" name="Заключение о результатах обучения" dataObjectRef="DO_concl" />
+    <bpmn:laneSet id="LaneSet_S" />
     <bpmn:sequenceFlow id="s1" sourceRef="S_start" targetRef="S1" />
-    <bpmn:sequenceFlow id="s2" sourceRef="S1" targetRef="S2" />
+    <bpmn:sequenceFlow id="s24" sourceRef="C1" targetRef="C2" />
+    <bpmn:sequenceFlow id="s8" sourceRef="B3" targetRef="S3" />
     <bpmn:sequenceFlow id="s3" sourceRef="S2" targetRef="B1" />
-    <bpmn:sequenceFlow id="s4" sourceRef="B1" targetRef="EBG" />
-    <bpmn:sequenceFlow id="s5" sourceRef="EBG" targetRef="Tm" />
-    <bpmn:sequenceFlow id="s6" sourceRef="EBG" targetRef="Am" />
+    <bpmn:sequenceFlow id="s2" sourceRef="S1" targetRef="S2" />
+    <bpmn:sequenceFlow id="s25" sourceRef="C2" targetRef="C_end" />
+    <bpmn:sequenceFlow id="s23" sourceRef="Thr" targetRef="C1" />
+    <bpmn:sequenceFlow id="s22" name="Да" sourceRef="G3" targetRef="Thr" />
+    <bpmn:sequenceFlow id="s20" name="Нет" sourceRef="G3" targetRef="B4" />
+    <bpmn:sequenceFlow id="s19" sourceRef="S4" targetRef="G3" />
+    <bpmn:sequenceFlow id="s18" sourceRef="G2" targetRef="S4" />
+    <bpmn:sequenceFlow id="s16" sourceRef="T_time" targetRef="G2" />
+    <bpmn:sequenceFlow id="s15" sourceRef="T_hp" targetRef="G2" />
+    <bpmn:sequenceFlow id="s14" sourceRef="T_fail" targetRef="G2" />
+    <bpmn:sequenceFlow id="s13" sourceRef="T_ok" targetRef="G2" />
+    <bpmn:sequenceFlow id="s12" name="здоровье=0" sourceRef="G1" targetRef="T_hp" />
+    <bpmn:sequenceFlow id="s11" name="провал" sourceRef="G1" targetRef="T_fail" />
+    <bpmn:sequenceFlow id="s10" name="выполнена" sourceRef="G1" targetRef="T_ok" />
+    <bpmn:sequenceFlow id="s9" sourceRef="S3" targetRef="G1" />
     <bpmn:sequenceFlow id="s7" sourceRef="Am" targetRef="B3">
       <bpmn:categoryValueRef>CategoryValue_loop</bpmn:categoryValueRef>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="s8" sourceRef="B3" targetRef="S3" />
-    <bpmn:sequenceFlow id="s9" sourceRef="S3" targetRef="G1" />
-    <bpmn:sequenceFlow id="s10" name="выполнена" sourceRef="G1" targetRef="T_ok" />
-    <bpmn:sequenceFlow id="s11" name="провал" sourceRef="G1" targetRef="T_fail" />
-    <bpmn:sequenceFlow id="s12" name="здоровье=0" sourceRef="G1" targetRef="T_hp" />
-    <bpmn:sequenceFlow id="s13" sourceRef="T_ok" targetRef="G2" />
-    <bpmn:sequenceFlow id="s14" sourceRef="T_fail" targetRef="G2" />
-    <bpmn:sequenceFlow id="s15" sourceRef="T_hp" targetRef="G2" />
-    <bpmn:sequenceFlow id="s16" sourceRef="T_time" targetRef="G2" />
     <bpmn:sequenceFlow id="s17" sourceRef="Tm" targetRef="T_time" />
-    <bpmn:sequenceFlow id="s18" sourceRef="G2" targetRef="S4" />
-    <bpmn:sequenceFlow id="s19" sourceRef="S4" targetRef="G3" />
-    <bpmn:sequenceFlow id="s20" name="Нет" sourceRef="G3" targetRef="B4" />
+    <bpmn:sequenceFlow id="s6" sourceRef="EBG" targetRef="Am" />
+    <bpmn:sequenceFlow id="s5" sourceRef="EBG" targetRef="Tm" />
     <bpmn:sequenceFlow id="s21" sourceRef="B4" targetRef="EBG">
       <bpmn:categoryValueRef>CategoryValue_loop</bpmn:categoryValueRef>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="s22" name="Да" sourceRef="G3" targetRef="Thr" />
-    <bpmn:sequenceFlow id="s23" sourceRef="Thr" targetRef="C1" />
-    <bpmn:sequenceFlow id="s24" sourceRef="C1" targetRef="C2" />
-    <bpmn:sequenceFlow id="s25" sourceRef="C2" targetRef="C_end" />
-    <bpmn:task id="S2" name="Запустить учебный сценарий">
-      <bpmn:incoming>s2</bpmn:incoming>
-      <bpmn:outgoing>s3</bpmn:outgoing>
-      <bpmn:property id="Property_0hj4nfr" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="da_s2">
-        <bpmn:sourceRef>S_d2</bpmn:sourceRef>
-        <bpmn:targetRef>Property_0hj4nfr</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-    </bpmn:task>
-    <bpmn:task id="B1" name="Показать обучаемому задачи и состояние объектов">
-      <bpmn:incoming>s3</bpmn:incoming>
-      <bpmn:outgoing>s4</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="B3" name="Зарегистрировать действие">
-      <bpmn:categoryValueRef>CategoryValue_loop</bpmn:categoryValueRef>
-      <bpmn:incoming>s7</bpmn:incoming>
-      <bpmn:outgoing>s8</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="da_s5">
-        <bpmn:targetRef>S_d4a</bpmn:targetRef>
+    <bpmn:sequenceFlow id="s4" sourceRef="B1" targetRef="EBG" />
+    <bpmn:dataStoreReference id="S_d2" name="Сценарии" dataStoreRef="DS_scen" />
+    <bpmn:task id="C2" name="Сформировать заключение о результатах">
+      <bpmn:incoming>s24</bpmn:incoming>
+      <bpmn:outgoing>s25</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="da_s7">
+        <bpmn:targetRef>S_d5</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
-    </bpmn:task>
-    <bpmn:task id="B4" name="Обновить сцену и передать задачи обучаемому">
-      <bpmn:categoryValueRef>CategoryValue_loop</bpmn:categoryValueRef>
-      <bpmn:incoming>s20</bpmn:incoming>
-      <bpmn:outgoing>s21</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="S3" name="Определить событие тренировки">
-      <bpmn:incoming>s8</bpmn:incoming>
-      <bpmn:outgoing>s9</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="T_ok" name="Засчитать выполнение задачи">
-      <bpmn:incoming>s10</bpmn:incoming>
-      <bpmn:outgoing>s13</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="T_fail" name="Зафиксировать провал задачи">
-      <bpmn:incoming>s11</bpmn:incoming>
-      <bpmn:outgoing>s14</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="T_hp" name="Зафиксировать потерю здоровья">
-      <bpmn:incoming>s12</bpmn:incoming>
-      <bpmn:outgoing>s15</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="T_time" name="Зафиксировать истечение времени">
-      <bpmn:incoming>s17</bpmn:incoming>
-      <bpmn:outgoing>s16</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="S4" name="Обновить задачи и состояния объектов">
-      <bpmn:incoming>s18</bpmn:incoming>
-      <bpmn:outgoing>s19</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="da_s4">
-        <bpmn:targetRef>S_d3b</bpmn:targetRef>
+      <bpmn:dataOutputAssociation id="da_s8">
+        <bpmn:targetRef>DOC</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
     </bpmn:task>
     <bpmn:task id="C1" name="Оценить действия по критериям">
@@ -296,21 +176,109 @@
         <bpmn:targetRef>Property_10azjqd</bpmn:targetRef>
       </bpmn:dataInputAssociation>
     </bpmn:task>
-    <bpmn:task id="C2" name="Сформировать заключение о результатах">
-      <bpmn:incoming>s24</bpmn:incoming>
-      <bpmn:outgoing>s25</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="da_s7">
-        <bpmn:targetRef>S_d5</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-      <bpmn:dataOutputAssociation id="da_s8">
-        <bpmn:targetRef>DOC</bpmn:targetRef>
+    <bpmn:task id="S4" name="Обновить задачи и состояния объектов">
+      <bpmn:incoming>s18</bpmn:incoming>
+      <bpmn:outgoing>s19</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="da_s4">
+        <bpmn:targetRef>S_d3b</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
     </bpmn:task>
-    <bpmn:dataStoreReference id="S_d2" name="Сценарии" dataStoreRef="DS_scen" />
-    <bpmn:startEvent id="S_start" name="Задание подтверждено">
-      <bpmn:outgoing>s1</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="S_start_med" messageRef="Msg_confirm" />
-    </bpmn:startEvent>
+    <bpmn:task id="T_time" name="Зафиксировать истечение времени">
+      <bpmn:incoming>s17</bpmn:incoming>
+      <bpmn:outgoing>s16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_hp" name="Зафиксировать потерю здоровья">
+      <bpmn:incoming>s12</bpmn:incoming>
+      <bpmn:outgoing>s15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_fail" name="Зафиксировать провал задачи">
+      <bpmn:incoming>s11</bpmn:incoming>
+      <bpmn:outgoing>s14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_ok" name="Засчитать выполнение задачи">
+      <bpmn:incoming>s10</bpmn:incoming>
+      <bpmn:outgoing>s13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="S3" name="Определить событие тренировки">
+      <bpmn:incoming>s8</bpmn:incoming>
+      <bpmn:outgoing>s9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="B4" name="Обновить сцену и передать задачи обучаемому">
+      <bpmn:categoryValueRef>CategoryValue_loop</bpmn:categoryValueRef>
+      <bpmn:incoming>s20</bpmn:incoming>
+      <bpmn:outgoing>s21</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="B3" name="Зарегистрировать действие">
+      <bpmn:categoryValueRef>CategoryValue_loop</bpmn:categoryValueRef>
+      <bpmn:incoming>s7</bpmn:incoming>
+      <bpmn:outgoing>s8</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="da_s5">
+        <bpmn:targetRef>S_d4a</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="B1" name="Показать обучаемому задачи и состояние объектов">
+      <bpmn:incoming>s3</bpmn:incoming>
+      <bpmn:outgoing>s4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="S2" name="Запустить учебный сценарий">
+      <bpmn:incoming>s2</bpmn:incoming>
+      <bpmn:outgoing>s3</bpmn:outgoing>
+      <bpmn:property id="Property_0hj4nfr" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="da_s2">
+        <bpmn:sourceRef>S_d2</bpmn:sourceRef>
+        <bpmn:targetRef>Property_0hj4nfr</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:task>
+    <bpmn:dataObjectReference id="DOC" name="Заключение о результатах обучения" dataObjectRef="DO_concl" />
+    <bpmn:dataObject id="DO_concl" name="Заключение о результатах обучения" />
+    <bpmn:dataStoreReference id="S_d5" name="Результаты обучения" dataStoreRef="DS_results" />
+    <bpmn:dataStoreReference id="S_d4b" name="Журнал действий" dataStoreRef="DS_log" />
+    <bpmn:dataStoreReference id="S_d4a" name="Журнал действий" dataStoreRef="DS_log" />
+    <bpmn:dataStoreReference id="S_d3b" name="Состояние тренировки" dataStoreRef="DS_state" />
+    <bpmn:endEvent id="C_end" name="Заключение передано инструктору">
+      <bpmn:incoming>s25</bpmn:incoming>
+      <bpmn:messageEventDefinition id="C_end_med" messageRef="Msg_concl" />
+    </bpmn:endEvent>
+    <bpmn:intermediateThrowEvent id="Thr" name="Сообщить об окончании тренировки">
+      <bpmn:incoming>s22</bpmn:incoming>
+      <bpmn:outgoing>s23</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Thr_med" messageRef="Msg_finish" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:exclusiveGateway id="G3" name="Тренировка завершена?">
+      <bpmn:incoming>s19</bpmn:incoming>
+      <bpmn:outgoing>s20</bpmn:outgoing>
+      <bpmn:outgoing>s22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G2">
+      <bpmn:incoming>s13</bpmn:incoming>
+      <bpmn:incoming>s14</bpmn:incoming>
+      <bpmn:incoming>s15</bpmn:incoming>
+      <bpmn:incoming>s16</bpmn:incoming>
+      <bpmn:outgoing>s18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G1" name="Какое событие?">
+      <bpmn:incoming>s9</bpmn:incoming>
+      <bpmn:outgoing>s10</bpmn:outgoing>
+      <bpmn:outgoing>s11</bpmn:outgoing>
+      <bpmn:outgoing>s12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="Am" name="Действия сотрудника">
+      <bpmn:incoming>s6</bpmn:incoming>
+      <bpmn:outgoing>s7</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Am_med" messageRef="Msg_actions" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Tm" name="Время тренировки истекло">
+      <bpmn:incoming>s5</bpmn:incoming>
+      <bpmn:outgoing>s17</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Tm_ted" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:eventBasedGateway id="EBG">
+      <bpmn:incoming>s4</bpmn:incoming>
+      <bpmn:incoming>s21</bpmn:incoming>
+      <bpmn:outgoing>s5</bpmn:outgoing>
+      <bpmn:outgoing>s6</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:dataStoreReference id="S_d1" name="Задания" dataStoreRef="DS_tasks" />
     <bpmn:task id="S1" name="Принять задание на обучение">
       <bpmn:incoming>s1</bpmn:incoming>
       <bpmn:outgoing>s2</bpmn:outgoing>
@@ -320,20 +288,23 @@
         <bpmn:targetRef>Property_1jnkvcx</bpmn:targetRef>
       </bpmn:dataInputAssociation>
     </bpmn:task>
-    <bpmn:dataStoreReference id="S_d1" name="Задания" dataStoreRef="DS_tasks" />
-    <bpmn:textAnnotation id="A_params">
-      <bpmn:text>Параметры помещений ТЭЦ и интерактивных объектов</bpmn:text>
+    <bpmn:startEvent id="S_start" name="Задание подтверждено">
+      <bpmn:outgoing>s1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="S_start_med" messageRef="Msg_confirm" />
+    </bpmn:startEvent>
+    <bpmn:group id="Group_loop" categoryValueRef="CategoryValue_loop" />
+    <bpmn:textAnnotation id="A_crit">
+      <bpmn:text>Критерии оценки результатов</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:textAnnotation id="A_rules">
       <bpmn:text>Правила пожарной безопасности</bpmn:text>
     </bpmn:textAnnotation>
-    <bpmn:textAnnotation id="A_crit">
-      <bpmn:text>Критерии оценки результатов</bpmn:text>
+    <bpmn:textAnnotation id="A_params">
+      <bpmn:text>Параметры помещений ТЭЦ и интерактивных объектов</bpmn:text>
     </bpmn:textAnnotation>
-    <bpmn:association id="as_1" sourceRef="B1" targetRef="A_params" />
-    <bpmn:association id="as_2" sourceRef="B1" targetRef="A_rules" />
     <bpmn:association id="as_3" sourceRef="C1" targetRef="A_crit" />
-    <bpmn:group id="Group_loop" categoryValueRef="CategoryValue_loop" />
+    <bpmn:association id="as_2" sourceRef="B1" targetRef="A_rules" />
+    <bpmn:association id="as_1" sourceRef="B1" targetRef="A_params" />
   </bpmn:process>
   <bpmn:process id="Process_E" name="Обучаемый (сотрудник)" isExecutable="false">
     <bpmn:startEvent id="E_start" name="Получены задачи и состояние объектов">
@@ -486,6 +457,9 @@
       <bpmndi:BPMNShape id="Activity_0ho5knr_di" bpmnElement="I_t3">
         <dc:Bounds x="730" y="530" width="100" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0tcmhq0_di" bpmnElement="I_t2">
+        <dc:Bounds x="590" y="530" width="100" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1eie1dg_di" bpmnElement="I_t1">
         <dc:Bounds x="450" y="530" width="100" height="80" />
       </bpmndi:BPMNShape>
@@ -494,9 +468,6 @@
         <bpmndi:BPMNLabel>
           <dc:Bounds x="366" y="588" width="48" height="27" />
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0tcmhq0_di" bpmnElement="I_t2">
-        <dc:Bounds x="590" y="530" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="i1_di" bpmnElement="i1">
         <di:waypoint x="408" y="570" />
@@ -541,15 +512,11 @@
       <bpmndi:BPMNShape id="Participant_S_di" bpmnElement="Participant_S" isHorizontal="true">
         <dc:Bounds x="30" y="650" width="3220" height="970" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_A1_di" bpmnElement="Lane_A1" isHorizontal="true">
-        <dc:Bounds x="60" y="650" width="3190" height="410" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_A2_di" bpmnElement="Lane_A2" isHorizontal="true">
-        <dc:Bounds x="60" y="1340" width="3190" height="280" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_A3_di" bpmnElement="Lane_A3" isHorizontal="true">
-        <dc:Bounds x="60" y="1060" width="3190" height="280" />
+      <bpmndi:BPMNShape id="S_start_di" bpmnElement="S_start">
+        <dc:Bounds x="642" y="792" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="623" y="828" width="74" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="EBG_di" bpmnElement="EBG">
         <dc:Bounds x="1005" y="1455" width="50" height="50" />
@@ -557,19 +524,19 @@
       <bpmndi:BPMNShape id="Tm_di" bpmnElement="Tm">
         <dc:Bounds x="1112" y="1392" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1155" y="1396" width="100" height="36" />
+          <dc:Bounds x="1158" y="1396" width="95" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Am_di" bpmnElement="Am">
         <dc:Bounds x="1112" y="1532" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1152" y="1562" width="86" height="34" />
+          <dc:Bounds x="1166" y="1562" width="58" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true">
         <dc:Bounds x="1535" y="785" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1494" y="744" width="62" height="30" />
+          <dc:Bounds x="1484" y="744" width="83" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="G2_di" bpmnElement="G2" isMarkerVisible="true">
@@ -578,47 +545,59 @@
       <bpmndi:BPMNShape id="G3_di" bpmnElement="G3" isMarkerVisible="true">
         <dc:Bounds x="2055" y="785" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2030" y="748" width="100" height="32" />
+          <dc:Bounds x="2049" y="748" width="63" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Thr_di" bpmnElement="Thr">
         <dc:Bounds x="2192" y="1152" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2105" y="1148" width="95" height="44" />
+          <dc:Bounds x="2119" y="1148" width="68" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="C_end_di" bpmnElement="C_end">
         <dc:Bounds x="2572" y="1152" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2559" y="1188" width="63" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_d1_di" bpmnElement="S_d1">
+        <dc:Bounds x="755" y="880" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="758" y="930" width="44" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_d3b_di" bpmnElement="S_d3b">
         <dc:Bounds x="1925" y="690" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1900" y="654" width="100" height="36" />
+          <dc:Bounds x="1921" y="654" width="59" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_d4a_di" bpmnElement="S_d4a">
         <dc:Bounds x="1265" y="1145" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1180" y="1152" width="100" height="36" />
+          <dc:Bounds x="1185" y="1152" width="91" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_d4b_di" bpmnElement="S_d4b">
         <dc:Bounds x="2305" y="1250" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2216" y="1255" width="86" height="40" />
+          <dc:Bounds x="2235" y="1255" width="48" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_d5_di" bpmnElement="S_d5">
         <dc:Bounds x="2445" y="1250" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2500" y="1255" width="85" height="40" />
+          <dc:Bounds x="2514" y="1255" width="58" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DOC_di" bpmnElement="DOC">
         <dc:Bounds x="2502" y="1060" width="36" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2395" y="1064" width="100" height="50" />
+          <dc:Bounds x="2409" y="1064" width="72" height="40" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1egkrb9_di" bpmnElement="S1">
+        <dc:Bounds x="730" y="770" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1webjvi_di" bpmnElement="S2">
         <dc:Bounds x="870" y="770" width="100" height="80" />
@@ -646,6 +625,7 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1ry50xg_di" bpmnElement="T_time">
         <dc:Bounds x="1640" y="960" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0h78ogd_di" bpmnElement="S4">
         <dc:Bounds x="1900" y="770" width="100" height="80" />
@@ -662,21 +642,6 @@
           <dc:Bounds x="895" y="673" width="51" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_start_di" bpmnElement="S_start">
-        <dc:Bounds x="622" y="792" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="603" y="828" width="74" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1egkrb9_di" bpmnElement="S1">
-        <dc:Bounds x="720" y="770" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_d1_di" bpmnElement="S_d1">
-        <dc:Bounds x="745" y="880" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="748" y="930" width="44" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="A_params_di" bpmnElement="A_params">
         <dc:Bounds x="790" y="1345" width="170" height="38" />
       </bpmndi:BPMNShape>
@@ -688,13 +653,16 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Group_loop_di" bpmnElement="Group_loop">
         <dc:Bounds x="980" y="1390" width="1190" height="225" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1531" y="1390" width="88" height="40" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="s1_di" bpmnElement="s1">
-        <di:waypoint x="658" y="810" />
-        <di:waypoint x="720" y="810" />
+        <di:waypoint x="678" y="810" />
+        <di:waypoint x="730" y="810" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s2_di" bpmnElement="s2">
-        <di:waypoint x="820" y="810" />
+        <di:waypoint x="830" y="810" />
         <di:waypoint x="870" y="810" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s3_di" bpmnElement="s3">
@@ -800,7 +768,7 @@
         <di:waypoint x="2210" y="810" />
         <di:waypoint x="2210" y="1152" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2125" y="790" width="30" height="16" />
+          <dc:Bounds x="2133" y="790" width="14" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s23_di" bpmnElement="s23">
@@ -908,8 +876,8 @@
         <di:waypoint x="2940" y="270" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="da_s1_di" bpmnElement="da_s1">
-        <di:waypoint x="770" y="880" />
-        <di:waypoint x="770" y="850" />
+        <di:waypoint x="780" y="880" />
+        <di:waypoint x="780" y="850" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="da_s2_di" bpmnElement="da_s2">
         <di:waypoint x="920" y="740" />
@@ -940,8 +908,8 @@
         <di:waypoint x="390" y="552" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="mf2_di" bpmnElement="mf2">
-        <di:waypoint x="640" y="610" />
-        <di:waypoint x="640" y="792" />
+        <di:waypoint x="660" y="610" />
+        <di:waypoint x="660" y="792" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="mf3_di" bpmnElement="mf3">
         <di:waypoint x="920" y="1520" />
