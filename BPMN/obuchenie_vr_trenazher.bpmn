@@ -4,7 +4,7 @@
   <bpmn:message id="Msg_confirm" name="Подтверждение задания" />
   <bpmn:message id="Msg_tasks1" name="Учебные задачи и состояния объектов" />
   <bpmn:message id="Msg_actions" name="Действия сотрудника" />
-  <bpmn:message id="Msg_update" name="Обновлённые учебные задачи и состояния объектов" />
+  <bpmn:message id="Msg_update" name="Обновлённые задачи и состояния объектов" />
   <bpmn:message id="Msg_finish" name="Тренировка завершена" />
   <bpmn:message id="Msg_concl" name="Заключение о результатах обучения" />
   <bpmn:message id="Msg_ready" name="Результаты обучения готовы" />
@@ -53,7 +53,7 @@
         <bpmn:targetRef>M_d1</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
     </bpmn:task>
-    <bpmn:task id="M_t3" name="Рассмотреть результаты обучения">
+    <bpmn:task id="M_t3" name="Проверить результаты обучения">
       <bpmn:incoming>m4</bpmn:incoming>
       <bpmn:outgoing>m5</bpmn:outgoing>
       <bpmn:property id="Property_1695y92" name="__targetRef_placeholder" />
@@ -84,7 +84,7 @@
     <bpmn:endEvent id="I_end" name="Задание выполнено">
       <bpmn:incoming>i7</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:task id="I_t4" name="Получить заключение о результатах">
+    <bpmn:task id="I_t4" name="Проверить результаты">
       <bpmn:incoming>i4</bpmn:incoming>
       <bpmn:outgoing>i5</bpmn:outgoing>
     </bpmn:task>
@@ -140,7 +140,7 @@
       <bpmn:incoming>s18</bpmn:incoming>
       <bpmn:outgoing>s19</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="S3" name="Определить тип события">
+    <bpmn:task id="S3" name="Определить тип действия">
       <bpmn:incoming>s8</bpmn:incoming>
       <bpmn:outgoing>s9</bpmn:outgoing>
     </bpmn:task>
@@ -183,7 +183,7 @@
       <bpmn:outgoing>s23</bpmn:outgoing>
       <bpmn:messageEventDefinition id="Thr_med" messageRef="Msg_finish" />
     </bpmn:intermediateThrowEvent>
-    <bpmn:task id="C1" name="Оценить действия">
+    <bpmn:task id="C1" name="Оценить действия по критериям">
       <bpmn:incoming>s23</bpmn:incoming>
       <bpmn:outgoing>s24</bpmn:outgoing>
       <bpmn:property id="Property_10azjqd" name="__targetRef_placeholder" />
@@ -241,7 +241,7 @@
       <bpmn:timerEventDefinition id="Tm_ted" />
     </bpmn:intermediateCatchEvent>
     <bpmn:dataStoreReference id="S_d4a" name="Журнал действий" dataStoreRef="DS_log" />
-    <bpmn:task id="B1" name="Показать обучаемому задачи и состояние объектов">
+    <bpmn:task id="B1" name="Показать обучаемому задачи и игровые объекты">
       <bpmn:incoming>s3</bpmn:incoming>
       <bpmn:outgoing>s4</bpmn:outgoing>
     </bpmn:task>
@@ -250,22 +250,22 @@
     <bpmn:sequenceFlow id="s6" sourceRef="EBG" targetRef="Am" />
     <bpmn:sequenceFlow id="s4" sourceRef="B1" targetRef="EBG" />
     <bpmn:sequenceFlow id="s5" sourceRef="EBG" targetRef="Tm" />
-    <bpmn:task id="T_time" name="Зафиксировать истечение времени">
-      <bpmn:incoming>s17</bpmn:incoming>
-      <bpmn:outgoing>s16</bpmn:outgoing>
+    <bpmn:task id="T_hp" name="Зафиксировать потерю здоровья">
+      <bpmn:incoming>s12</bpmn:incoming>
+      <bpmn:outgoing>s15</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:exclusiveGateway id="G1" name="Какое событие?">
-      <bpmn:incoming>s9</bpmn:incoming>
-      <bpmn:outgoing>s10</bpmn:outgoing>
-      <bpmn:outgoing>s12</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
     <bpmn:task id="T_ok" name="Засчитать выполнение задачи">
       <bpmn:incoming>s10</bpmn:incoming>
       <bpmn:outgoing>s13</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="T_hp" name="Зафиксировать потерю здоровья">
-      <bpmn:incoming>s12</bpmn:incoming>
-      <bpmn:outgoing>s15</bpmn:outgoing>
+    <bpmn:exclusiveGateway id="G1" name="Какое действие?">
+      <bpmn:incoming>s9</bpmn:incoming>
+      <bpmn:outgoing>s10</bpmn:outgoing>
+      <bpmn:outgoing>s12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_time" name="Зафиксировать истечение времени">
+      <bpmn:incoming>s17</bpmn:incoming>
+      <bpmn:outgoing>s16</bpmn:outgoing>
     </bpmn:task>
   </bpmn:process>
   <bpmn:process id="Process_E" name="Обучаемый (сотрудник)" isExecutable="false">
@@ -283,7 +283,7 @@
       <bpmn:incoming>e2</bpmn:incoming>
       <bpmn:outgoing>e3</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="E1" name="Изучить задачи и состояние объектов">
+    <bpmn:task id="E1" name="Ознакомиться с задачами и игровыми объектами">
       <bpmn:incoming>e1</bpmn:incoming>
       <bpmn:incoming>e6</bpmn:incoming>
       <bpmn:outgoing>e2</bpmn:outgoing>
@@ -334,7 +334,7 @@
       <bpmndi:BPMNShape id="M_end_di" bpmnElement="M_end">
         <dc:Bounds x="3152" y="212" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3141" y="248" width="58" height="40" />
+          <dc:Bounds x="3135" y="260" width="69" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="M_d5_di" bpmnElement="M_d5">
@@ -348,6 +348,7 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_02pous5_di" bpmnElement="M_t3">
         <dc:Bounds x="2890" y="190" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0a9zlvu_di" bpmnElement="M_t2">
         <dc:Bounds x="340" y="190" width="100" height="80" />
@@ -387,7 +388,7 @@
         <di:waypoint x="260" y="150" />
         <di:waypoint x="260" y="190" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3069" y="160" width="61" height="27" />
+          <dc:Bounds x="3091" y="160" width="61" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m2_di" bpmnElement="m2">
@@ -407,11 +408,12 @@
       <bpmndi:BPMNShape id="I_end_di" bpmnElement="I_end">
         <dc:Bounds x="2912" y="552" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2902" y="588" width="57" height="27" />
+          <dc:Bounds x="2902" y="596" width="57" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_03wmxrq_di" bpmnElement="I_t4">
         <dc:Bounds x="2540" y="530" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1dlrl2o_di" bpmnElement="I_t5">
         <dc:Bounds x="2770" y="530" width="100" height="80" />
@@ -452,7 +454,7 @@
         <di:waypoint x="640" y="500" />
         <di:waypoint x="640" y="530" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2713" y="513" width="14" height="14" />
+          <dc:Bounds x="2713" y="523" width="14" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="i7_di" bpmnElement="i7">
@@ -544,19 +546,7 @@
       <bpmndi:BPMNShape id="C_end_di" bpmnElement="C_end">
         <dc:Bounds x="2572" y="792" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2559" y="828" width="63" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_076jxm7_di" bpmnElement="T_ok">
-        <dc:Bounds x="1640" y="710" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1uh8c60_di" bpmnElement="T_hp">
-        <dc:Bounds x="1640" y="830" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true">
-        <dc:Bounds x="1545" y="785" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1504" y="766" width="52" height="27" />
+          <dc:Bounds x="2559" y="840" width="63" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DOC_di" bpmnElement="DOC">
@@ -592,6 +582,19 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0k9a5ia_di" bpmnElement="B1">
         <dc:Bounds x="870" y="1020" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1uh8c60_di" bpmnElement="T_hp">
+        <dc:Bounds x="1670" y="830" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_076jxm7_di" bpmnElement="T_ok">
+        <dc:Bounds x="1670" y="710" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true">
+        <dc:Bounds x="1575" y="785" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1496" y="783" width="87" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1ry50xg_di" bpmnElement="T_time">
         <dc:Bounds x="1670" y="950" width="100" height="80" />
@@ -643,34 +646,34 @@
         <di:waypoint x="1820" y="835" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s15_di" bpmnElement="s15">
-        <di:waypoint x="1740" y="870" />
+        <di:waypoint x="1770" y="870" />
         <di:waypoint x="1820" y="870" />
         <di:waypoint x="1820" y="835" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s13_di" bpmnElement="s13">
-        <di:waypoint x="1740" y="750" />
+        <di:waypoint x="1770" y="750" />
         <di:waypoint x="1820" y="750" />
         <di:waypoint x="1820" y="785" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s12_di" bpmnElement="s12">
-        <di:waypoint x="1570" y="835" />
-        <di:waypoint x="1570" y="870" />
-        <di:waypoint x="1640" y="870" />
+        <di:waypoint x="1600" y="835" />
+        <di:waypoint x="1600" y="870" />
+        <di:waypoint x="1670" y="870" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1580" y="876" width="49" height="27" />
+          <dc:Bounds x="1610" y="876" width="49" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s10_di" bpmnElement="s10">
-        <di:waypoint x="1570" y="785" />
-        <di:waypoint x="1570" y="750" />
-        <di:waypoint x="1640" y="750" />
+        <di:waypoint x="1600" y="785" />
+        <di:waypoint x="1600" y="750" />
+        <di:waypoint x="1670" y="750" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1576" y="716" width="57" height="27" />
+          <dc:Bounds x="1606" y="716" width="57" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s9_di" bpmnElement="s9">
         <di:waypoint x="1490" y="810" />
-        <di:waypoint x="1545" y="810" />
+        <di:waypoint x="1575" y="810" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s17_di" bpmnElement="s17">
         <di:waypoint x="1168" y="990" />
@@ -727,6 +730,7 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0cbbq85_di" bpmnElement="E1">
         <dc:Bounds x="970" y="1400" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="E_start_di" bpmnElement="E_start">
         <dc:Bounds x="902" y="1422" width="36" height="36" />
