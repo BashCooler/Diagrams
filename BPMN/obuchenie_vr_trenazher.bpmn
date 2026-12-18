@@ -13,9 +13,6 @@
   <bpmn:dataStore id="DS_state" name="Состояние тренировки" />
   <bpmn:dataStore id="DS_log" name="Журнал действий" />
   <bpmn:dataStore id="DS_results" name="Результаты обучения" />
-  <bpmn:category id="Category_loop">
-    <bpmn:categoryValue id="CategoryValue_loop" value="Цикл тренировки (повторяется до завершения)" />
-  </bpmn:category>
   <bpmn:collaboration id="Collaboration_1">
     <bpmn:participant id="Participant_M" name="Руководитель" processRef="Process_M" />
     <bpmn:participant id="Participant_I" name="Инструктор" processRef="Process_I" />
@@ -29,10 +26,6 @@
     <bpmn:messageFlow id="mf6" sourceRef="Thr" targetRef="E_m2" messageRef="Msg_finish" />
     <bpmn:messageFlow id="mf7" sourceRef="C_end" targetRef="I_t4" messageRef="Msg_concl" />
     <bpmn:messageFlow id="mf8" sourceRef="I_t5" targetRef="M_catch" messageRef="Msg_ready" />
-    <bpmn:textAnnotation id="A_emp">
-      <bpmn:text>Обучаемый работает под надзором инструктора</bpmn:text>
-    </bpmn:textAnnotation>
-    <bpmn:association id="as_4" sourceRef="E2" targetRef="A_emp" />
   </bpmn:collaboration>
   <bpmn:process id="Process_M" name="Руководитель" isExecutable="false">
     <bpmn:startEvent id="M_start" name="Необходимо обучить сотрудника">
@@ -128,97 +121,28 @@
   <bpmn:process id="Process_S" name="VR-тренажёр (информационная система)" isExecutable="false">
     <bpmn:laneSet id="LaneSet_S" />
     <bpmn:sequenceFlow id="s1" sourceRef="S_start" targetRef="S1" />
-    <bpmn:sequenceFlow id="s24" sourceRef="C1" targetRef="C2" />
     <bpmn:sequenceFlow id="s8" sourceRef="B3" targetRef="S3" />
     <bpmn:sequenceFlow id="s3" sourceRef="S2" targetRef="B1" />
     <bpmn:sequenceFlow id="s2" sourceRef="S1" targetRef="S2" />
-    <bpmn:sequenceFlow id="s25" sourceRef="C2" targetRef="C_end" />
-    <bpmn:sequenceFlow id="s23" sourceRef="Thr" targetRef="C1" />
     <bpmn:sequenceFlow id="s22" name="Да" sourceRef="G3" targetRef="Thr" />
     <bpmn:sequenceFlow id="s20" name="Нет" sourceRef="G3" targetRef="B4" />
     <bpmn:sequenceFlow id="s19" sourceRef="S4" targetRef="G3" />
     <bpmn:sequenceFlow id="s18" sourceRef="G2" targetRef="S4" />
     <bpmn:sequenceFlow id="s16" sourceRef="T_time" targetRef="G2" />
     <bpmn:sequenceFlow id="s15" sourceRef="T_hp" targetRef="G2" />
-    <bpmn:sequenceFlow id="s14" sourceRef="T_fail" targetRef="G2" />
     <bpmn:sequenceFlow id="s13" sourceRef="T_ok" targetRef="G2" />
-    <bpmn:sequenceFlow id="s12" name="здоровье=0" sourceRef="G1" targetRef="T_hp" />
-    <bpmn:sequenceFlow id="s11" name="провал" sourceRef="G1" targetRef="T_fail" />
-    <bpmn:sequenceFlow id="s10" name="выполнена" sourceRef="G1" targetRef="T_ok" />
+    <bpmn:sequenceFlow id="s12" name="Потеряно здоровье" sourceRef="G1" targetRef="T_hp" />
+    <bpmn:sequenceFlow id="s10" name="Задача выполнена" sourceRef="G1" targetRef="T_ok" />
     <bpmn:sequenceFlow id="s9" sourceRef="S3" targetRef="G1" />
-    <bpmn:sequenceFlow id="s7" sourceRef="Am" targetRef="B3">
-      <bpmn:categoryValueRef>CategoryValue_loop</bpmn:categoryValueRef>
-    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="s17" sourceRef="Tm" targetRef="T_time" />
-    <bpmn:sequenceFlow id="s6" sourceRef="EBG" targetRef="Am" />
-    <bpmn:sequenceFlow id="s5" sourceRef="EBG" targetRef="Tm" />
-    <bpmn:sequenceFlow id="s21" sourceRef="B4" targetRef="EBG">
-      <bpmn:categoryValueRef>CategoryValue_loop</bpmn:categoryValueRef>
-    </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="s4" sourceRef="B1" targetRef="EBG" />
     <bpmn:dataStoreReference id="S_d2" name="Сценарии" dataStoreRef="DS_scen" />
-    <bpmn:task id="C2" name="Сформировать заключение о результатах">
-      <bpmn:incoming>s24</bpmn:incoming>
-      <bpmn:outgoing>s25</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="da_s7">
-        <bpmn:targetRef>S_d5</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-      <bpmn:dataOutputAssociation id="da_s8">
-        <bpmn:targetRef>DOC</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:task>
-    <bpmn:task id="C1" name="Оценить действия по критериям">
-      <bpmn:incoming>s23</bpmn:incoming>
-      <bpmn:outgoing>s24</bpmn:outgoing>
-      <bpmn:property id="Property_10azjqd" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="da_s6">
-        <bpmn:sourceRef>S_d4b</bpmn:sourceRef>
-        <bpmn:targetRef>Property_10azjqd</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-    </bpmn:task>
     <bpmn:task id="S4" name="Обновить задачи и состояния объектов">
       <bpmn:incoming>s18</bpmn:incoming>
       <bpmn:outgoing>s19</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="da_s4">
-        <bpmn:targetRef>S_d3b</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
     </bpmn:task>
-    <bpmn:task id="T_time" name="Зафиксировать истечение времени">
-      <bpmn:incoming>s17</bpmn:incoming>
-      <bpmn:outgoing>s16</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="T_hp" name="Зафиксировать потерю здоровья">
-      <bpmn:incoming>s12</bpmn:incoming>
-      <bpmn:outgoing>s15</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="T_fail" name="Зафиксировать провал задачи">
-      <bpmn:incoming>s11</bpmn:incoming>
-      <bpmn:outgoing>s14</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="T_ok" name="Засчитать выполнение задачи">
-      <bpmn:incoming>s10</bpmn:incoming>
-      <bpmn:outgoing>s13</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="S3" name="Определить событие тренировки">
+    <bpmn:task id="S3" name="Определить тип события">
       <bpmn:incoming>s8</bpmn:incoming>
       <bpmn:outgoing>s9</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="B4" name="Обновить сцену и передать задачи обучаемому">
-      <bpmn:categoryValueRef>CategoryValue_loop</bpmn:categoryValueRef>
-      <bpmn:incoming>s20</bpmn:incoming>
-      <bpmn:outgoing>s21</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="B3" name="Зарегистрировать действие">
-      <bpmn:categoryValueRef>CategoryValue_loop</bpmn:categoryValueRef>
-      <bpmn:incoming>s7</bpmn:incoming>
-      <bpmn:outgoing>s8</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="da_s5">
-        <bpmn:targetRef>S_d4a</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:task>
-    <bpmn:task id="B1" name="Показать обучаемому задачи и состояние объектов">
-      <bpmn:incoming>s3</bpmn:incoming>
-      <bpmn:outgoing>s4</bpmn:outgoing>
     </bpmn:task>
     <bpmn:task id="S2" name="Запустить учебный сценарий">
       <bpmn:incoming>s2</bpmn:incoming>
@@ -229,21 +153,6 @@
         <bpmn:targetRef>Property_0hj4nfr</bpmn:targetRef>
       </bpmn:dataInputAssociation>
     </bpmn:task>
-    <bpmn:dataObjectReference id="DOC" name="Заключение о результатах обучения" dataObjectRef="DO_concl" />
-    <bpmn:dataObject id="DO_concl" name="Заключение о результатах обучения" />
-    <bpmn:dataStoreReference id="S_d5" name="Результаты обучения" dataStoreRef="DS_results" />
-    <bpmn:dataStoreReference id="S_d4b" name="Журнал действий" dataStoreRef="DS_log" />
-    <bpmn:dataStoreReference id="S_d4a" name="Журнал действий" dataStoreRef="DS_log" />
-    <bpmn:dataStoreReference id="S_d3b" name="Состояние тренировки" dataStoreRef="DS_state" />
-    <bpmn:endEvent id="C_end" name="Заключение передано инструктору">
-      <bpmn:incoming>s25</bpmn:incoming>
-      <bpmn:messageEventDefinition id="C_end_med" messageRef="Msg_concl" />
-    </bpmn:endEvent>
-    <bpmn:intermediateThrowEvent id="Thr" name="Сообщить об окончании тренировки">
-      <bpmn:incoming>s22</bpmn:incoming>
-      <bpmn:outgoing>s23</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="Thr_med" messageRef="Msg_finish" />
-    </bpmn:intermediateThrowEvent>
     <bpmn:exclusiveGateway id="G3" name="Тренировка завершена?">
       <bpmn:incoming>s19</bpmn:incoming>
       <bpmn:outgoing>s20</bpmn:outgoing>
@@ -251,33 +160,10 @@
     </bpmn:exclusiveGateway>
     <bpmn:exclusiveGateway id="G2">
       <bpmn:incoming>s13</bpmn:incoming>
-      <bpmn:incoming>s14</bpmn:incoming>
       <bpmn:incoming>s15</bpmn:incoming>
       <bpmn:incoming>s16</bpmn:incoming>
       <bpmn:outgoing>s18</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:exclusiveGateway id="G1" name="Какое событие?">
-      <bpmn:incoming>s9</bpmn:incoming>
-      <bpmn:outgoing>s10</bpmn:outgoing>
-      <bpmn:outgoing>s11</bpmn:outgoing>
-      <bpmn:outgoing>s12</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:intermediateCatchEvent id="Am" name="Действия сотрудника">
-      <bpmn:incoming>s6</bpmn:incoming>
-      <bpmn:outgoing>s7</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="Am_med" messageRef="Msg_actions" />
-    </bpmn:intermediateCatchEvent>
-    <bpmn:intermediateCatchEvent id="Tm" name="Время тренировки истекло">
-      <bpmn:incoming>s5</bpmn:incoming>
-      <bpmn:outgoing>s17</bpmn:outgoing>
-      <bpmn:timerEventDefinition id="Tm_ted" />
-    </bpmn:intermediateCatchEvent>
-    <bpmn:eventBasedGateway id="EBG">
-      <bpmn:incoming>s4</bpmn:incoming>
-      <bpmn:incoming>s21</bpmn:incoming>
-      <bpmn:outgoing>s5</bpmn:outgoing>
-      <bpmn:outgoing>s6</bpmn:outgoing>
-    </bpmn:eventBasedGateway>
     <bpmn:dataStoreReference id="S_d1" name="Задания" dataStoreRef="DS_tasks" />
     <bpmn:task id="S1" name="Принять задание на обучение">
       <bpmn:incoming>s1</bpmn:incoming>
@@ -292,19 +178,95 @@
       <bpmn:outgoing>s1</bpmn:outgoing>
       <bpmn:messageEventDefinition id="S_start_med" messageRef="Msg_confirm" />
     </bpmn:startEvent>
-    <bpmn:group id="Group_loop" categoryValueRef="CategoryValue_loop" />
-    <bpmn:textAnnotation id="A_crit">
-      <bpmn:text>Критерии оценки результатов</bpmn:text>
-    </bpmn:textAnnotation>
-    <bpmn:textAnnotation id="A_rules">
-      <bpmn:text>Правила пожарной безопасности</bpmn:text>
-    </bpmn:textAnnotation>
-    <bpmn:textAnnotation id="A_params">
-      <bpmn:text>Параметры помещений ТЭЦ и интерактивных объектов</bpmn:text>
-    </bpmn:textAnnotation>
-    <bpmn:association id="as_3" sourceRef="C1" targetRef="A_crit" />
-    <bpmn:association id="as_2" sourceRef="B1" targetRef="A_rules" />
-    <bpmn:association id="as_1" sourceRef="B1" targetRef="A_params" />
+    <bpmn:intermediateThrowEvent id="Thr" name="Сообщить об окончании тренировки">
+      <bpmn:incoming>s22</bpmn:incoming>
+      <bpmn:outgoing>s23</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Thr_med" messageRef="Msg_finish" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:task id="C1" name="Оценить действия по критериям">
+      <bpmn:incoming>s23</bpmn:incoming>
+      <bpmn:outgoing>s24</bpmn:outgoing>
+      <bpmn:property id="Property_10azjqd" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="da_s6">
+        <bpmn:sourceRef>S_d4b</bpmn:sourceRef>
+        <bpmn:targetRef>Property_10azjqd</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:task>
+    <bpmn:dataStoreReference id="S_d4b" name="Журнал действий" dataStoreRef="DS_log" />
+    <bpmn:dataStoreReference id="S_d5" name="Результаты обучения" dataStoreRef="DS_results" />
+    <bpmn:task id="C2" name="Сформировать заключение о результатах">
+      <bpmn:incoming>s24</bpmn:incoming>
+      <bpmn:outgoing>s25</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="da_s7">
+        <bpmn:targetRef>S_d5</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="da_s8">
+        <bpmn:targetRef>DOC</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="C_end" name="Заключение передано инструктору">
+      <bpmn:incoming>s25</bpmn:incoming>
+      <bpmn:messageEventDefinition id="C_end_med" messageRef="Msg_concl" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="s23" sourceRef="Thr" targetRef="C1" />
+    <bpmn:sequenceFlow id="s24" sourceRef="C1" targetRef="C2" />
+    <bpmn:sequenceFlow id="s25" sourceRef="C2" targetRef="C_end" />
+    <bpmn:task id="T_ok" name="Засчитать выполнение задачи">
+      <bpmn:incoming>s10</bpmn:incoming>
+      <bpmn:outgoing>s13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_hp" name="Зафиксировать потерю здоровья">
+      <bpmn:incoming>s12</bpmn:incoming>
+      <bpmn:outgoing>s15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_time" name="Зафиксировать истечение времени">
+      <bpmn:incoming>s17</bpmn:incoming>
+      <bpmn:outgoing>s16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G1" name="Какое событие?">
+      <bpmn:incoming>s9</bpmn:incoming>
+      <bpmn:outgoing>s10</bpmn:outgoing>
+      <bpmn:outgoing>s12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="s5" sourceRef="EBG" targetRef="Tm" />
+    <bpmn:sequenceFlow id="s4" sourceRef="B1" targetRef="EBG" />
+    <bpmn:sequenceFlow id="s6" sourceRef="EBG" targetRef="Am" />
+    <bpmn:sequenceFlow id="s7" sourceRef="Am" targetRef="B3" />
+    <bpmn:sequenceFlow id="s21" sourceRef="B4" targetRef="EBG" />
+    <bpmn:task id="B1" name="Показать обучаемому задачи и состояние объектов">
+      <bpmn:incoming>s3</bpmn:incoming>
+      <bpmn:outgoing>s4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:eventBasedGateway id="EBG">
+      <bpmn:incoming>s4</bpmn:incoming>
+      <bpmn:incoming>s21</bpmn:incoming>
+      <bpmn:outgoing>s5</bpmn:outgoing>
+      <bpmn:outgoing>s6</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:task id="B3" name="Зарегистрировать действие">
+      <bpmn:incoming>s7</bpmn:incoming>
+      <bpmn:outgoing>s8</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="da_s5">
+        <bpmn:targetRef>S_d4a</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="B4" name="Обновить сцену и передать задачи обучаемому">
+      <bpmn:incoming>s20</bpmn:incoming>
+      <bpmn:outgoing>s21</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="Am">
+      <bpmn:incoming>s6</bpmn:incoming>
+      <bpmn:outgoing>s7</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Am_med" messageRef="Msg_actions" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Tm" name="Время тренировки истекло">
+      <bpmn:incoming>s5</bpmn:incoming>
+      <bpmn:outgoing>s17</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Tm_ted" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:dataStoreReference id="S_d4a" name="Журнал действий" dataStoreRef="DS_log" />
+    <bpmn:dataObjectReference id="DOC" name="Заключение о результатах обучения" dataObjectRef="DO_concl" />
+    <bpmn:dataObject id="DO_concl" name="Заключение о результатах обучения" />
   </bpmn:process>
   <bpmn:process id="Process_E" name="Обучаемый (сотрудник)" isExecutable="false">
     <bpmn:startEvent id="E_start" name="Получены задачи и состояние объектов">
@@ -329,15 +291,6 @@
     <bpmn:endEvent id="E_end" name="Тренировка пройдена">
       <bpmn:incoming>e7</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:task id="E1" name="Изучить задачи и состояние объектов">
-      <bpmn:incoming>e1</bpmn:incoming>
-      <bpmn:incoming>e6</bpmn:incoming>
-      <bpmn:outgoing>e2</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="E2" name="Выполнить действие в VR-тренажёре">
-      <bpmn:incoming>e2</bpmn:incoming>
-      <bpmn:outgoing>e3</bpmn:outgoing>
-    </bpmn:task>
     <bpmn:sequenceFlow id="e1" sourceRef="E_start" targetRef="E1" />
     <bpmn:sequenceFlow id="e3" sourceRef="E2" targetRef="E_gw" />
     <bpmn:sequenceFlow id="e4" sourceRef="E_gw" targetRef="E_m2" />
@@ -345,6 +298,15 @@
     <bpmn:sequenceFlow id="e7" sourceRef="E_m2" targetRef="E_end" />
     <bpmn:sequenceFlow id="e6" sourceRef="E_m1" targetRef="E1" />
     <bpmn:sequenceFlow id="e2" sourceRef="E1" targetRef="E2" />
+    <bpmn:task id="E2" name="Выполнить действие в VR-тренажёре">
+      <bpmn:incoming>e2</bpmn:incoming>
+      <bpmn:outgoing>e3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="E1" name="Изучить задачи и состояние объектов">
+      <bpmn:incoming>e1</bpmn:incoming>
+      <bpmn:incoming>e6</bpmn:incoming>
+      <bpmn:outgoing>e2</bpmn:outgoing>
+    </bpmn:task>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
@@ -519,84 +481,15 @@
           <dc:Bounds x="895" y="673" width="51" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_18frjt9_di" bpmnElement="C2">
-        <dc:Bounds x="2420" y="1130" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0d0thw8_di" bpmnElement="C1">
-        <dc:Bounds x="2280" y="1130" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0h78ogd_di" bpmnElement="S4">
         <dc:Bounds x="1900" y="770" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1ry50xg_di" bpmnElement="T_time">
-        <dc:Bounds x="1640" y="960" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1uh8c60_di" bpmnElement="T_hp">
-        <dc:Bounds x="1640" y="860" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1o9r3tn_di" bpmnElement="T_fail">
-        <dc:Bounds x="1640" y="770" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_076jxm7_di" bpmnElement="T_ok">
-        <dc:Bounds x="1640" y="680" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_124f9t6_di" bpmnElement="S3">
         <dc:Bounds x="1390" y="770" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_11zld7p_di" bpmnElement="B4">
-        <dc:Bounds x="2030" y="1440" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1igm6b7_di" bpmnElement="B3">
-        <dc:Bounds x="1240" y="1510" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0k9a5ia_di" bpmnElement="B1">
-        <dc:Bounds x="870" y="1440" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1webjvi_di" bpmnElement="S2">
         <dc:Bounds x="870" y="770" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DOC_di" bpmnElement="DOC">
-        <dc:Bounds x="2502" y="1060" width="36" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2409" y="1064" width="72" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_d5_di" bpmnElement="S_d5">
-        <dc:Bounds x="2445" y="1250" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2514" y="1255" width="58" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_d4b_di" bpmnElement="S_d4b">
-        <dc:Bounds x="2305" y="1250" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2235" y="1255" width="48" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_d4a_di" bpmnElement="S_d4a">
-        <dc:Bounds x="1265" y="1145" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1185" y="1152" width="91" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_d3b_di" bpmnElement="S_d3b">
-        <dc:Bounds x="1925" y="690" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1921" y="654" width="59" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="C_end_di" bpmnElement="C_end">
-        <dc:Bounds x="2572" y="1152" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2559" y="1188" width="63" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Thr_di" bpmnElement="Thr">
-        <dc:Bounds x="2192" y="1152" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2119" y="1148" width="68" height="40" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="G3_di" bpmnElement="G3" isMarkerVisible="true">
         <dc:Bounds x="2055" y="785" width="50" height="50" />
@@ -606,27 +499,6 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="G2_di" bpmnElement="G2" isMarkerVisible="true">
         <dc:Bounds x="1795" y="785" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true">
-        <dc:Bounds x="1535" y="785" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1484" y="744" width="83" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Am_di" bpmnElement="Am">
-        <dc:Bounds x="1112" y="1532" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1166" y="1562" width="58" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Tm_di" bpmnElement="Tm">
-        <dc:Bounds x="1112" y="1392" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1158" y="1396" width="95" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EBG_di" bpmnElement="EBG">
-        <dc:Bounds x="1005" y="1455" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_d1_di" bpmnElement="S_d1">
         <dc:Bounds x="755" y="880" width="50" height="50" />
@@ -638,69 +510,120 @@
         <dc:Bounds x="730" y="770" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_start_di" bpmnElement="S_start">
-        <dc:Bounds x="642" y="792" width="36" height="36" />
+        <dc:Bounds x="622" y="792" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="623" y="828" width="74" height="27" />
+          <dc:Bounds x="603" y="828" width="74" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Group_loop_di" bpmnElement="Group_loop">
-        <dc:Bounds x="980" y="1390" width="1190" height="225" />
+      <bpmndi:BPMNShape id="Thr_di" bpmnElement="Thr">
+        <dc:Bounds x="2192" y="792" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1531" y="1390" width="88" height="40" />
+          <dc:Bounds x="2176" y="742" width="68" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="A_crit_di" bpmnElement="A_crit">
-        <dc:Bounds x="2240" y="1068" width="150" height="40" />
+      <bpmndi:BPMNShape id="Activity_0d0thw8_di" bpmnElement="C1">
+        <dc:Bounds x="2280" y="770" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="A_rules_di" bpmnElement="A_rules">
-        <dc:Bounds x="975" y="1345" width="120" height="38" />
+      <bpmndi:BPMNShape id="S_d4b_di" bpmnElement="S_d4b">
+        <dc:Bounds x="2305" y="890" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2306" y="946" width="48" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="A_params_di" bpmnElement="A_params">
-        <dc:Bounds x="790" y="1345" width="170" height="38" />
+      <bpmndi:BPMNShape id="S_d5_di" bpmnElement="S_d5">
+        <dc:Bounds x="2445" y="890" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2441" y="946" width="58" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_18frjt9_di" bpmnElement="C2">
+        <dc:Bounds x="2420" y="770" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C_end_di" bpmnElement="C_end">
+        <dc:Bounds x="2572" y="792" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2559" y="828" width="63" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_076jxm7_di" bpmnElement="T_ok">
+        <dc:Bounds x="1640" y="710" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1uh8c60_di" bpmnElement="T_hp">
+        <dc:Bounds x="1640" y="830" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1ry50xg_di" bpmnElement="T_time">
+        <dc:Bounds x="1640" y="950" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true">
+        <dc:Bounds x="1545" y="785" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1504" y="766" width="52" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_11zld7p_di" bpmnElement="B4">
+        <dc:Bounds x="2030" y="1080" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1igm6b7_di" bpmnElement="B3">
+        <dc:Bounds x="1240" y="1150" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Am_di" bpmnElement="Am">
+        <dc:Bounds x="1132" y="1172" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EBG_di" bpmnElement="EBG">
+        <dc:Bounds x="1035" y="1095" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tm_di" bpmnElement="Tm">
+        <dc:Bounds x="1132" y="1032" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1178" y="1036" width="95" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0k9a5ia_di" bpmnElement="B1">
+        <dc:Bounds x="870" y="1080" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_d4a_di" bpmnElement="S_d4a">
+        <dc:Bounds x="1265" y="1265" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1244" y="1325" width="91" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOC_di" bpmnElement="DOC">
+        <dc:Bounds x="2452" y="675" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2364" y="679" width="72" height="40" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="s1_di" bpmnElement="s1">
-        <di:waypoint x="678" y="810" />
+        <di:waypoint x="658" y="810" />
         <di:waypoint x="730" y="810" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="s24_di" bpmnElement="s24">
-        <di:waypoint x="2380" y="1170" />
-        <di:waypoint x="2420" y="1170" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s8_di" bpmnElement="s8">
-        <di:waypoint x="1340" y="1550" />
-        <di:waypoint x="1365" y="1550" />
+        <di:waypoint x="1340" y="1190" />
+        <di:waypoint x="1365" y="1190" />
         <di:waypoint x="1365" y="810" />
         <di:waypoint x="1390" y="810" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s3_di" bpmnElement="s3">
         <di:waypoint x="920" y="850" />
-        <di:waypoint x="920" y="1440" />
+        <di:waypoint x="920" y="1080" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s2_di" bpmnElement="s2">
         <di:waypoint x="830" y="810" />
         <di:waypoint x="870" y="810" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="s25_di" bpmnElement="s25">
-        <di:waypoint x="2520" y="1170" />
-        <di:waypoint x="2572" y="1170" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="s23_di" bpmnElement="s23">
-        <di:waypoint x="2228" y="1170" />
-        <di:waypoint x="2280" y="1170" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s22_di" bpmnElement="s22">
         <di:waypoint x="2105" y="810" />
-        <di:waypoint x="2210" y="810" />
-        <di:waypoint x="2210" y="1152" />
+        <di:waypoint x="2192" y="810" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2133" y="790" width="14" height="14" />
+          <dc:Bounds x="2127" y="790" width="14" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s20_di" bpmnElement="s20">
         <di:waypoint x="2080" y="835" />
-        <di:waypoint x="2080" y="1440" />
+        <di:waypoint x="2080" y="1080" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2094" y="880" width="19" height="14" />
+          <dc:Bounds x="2094" y="837" width="19" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s19_di" bpmnElement="s19">
@@ -712,89 +635,78 @@
         <di:waypoint x="1900" y="810" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s16_di" bpmnElement="s16">
-        <di:waypoint x="1740" y="1000" />
-        <di:waypoint x="1820" y="1000" />
+        <di:waypoint x="1740" y="990" />
+        <di:waypoint x="1820" y="990" />
         <di:waypoint x="1820" y="835" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s15_di" bpmnElement="s15">
-        <di:waypoint x="1740" y="900" />
-        <di:waypoint x="1820" y="900" />
+        <di:waypoint x="1740" y="870" />
+        <di:waypoint x="1820" y="870" />
         <di:waypoint x="1820" y="835" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="s14_di" bpmnElement="s14">
-        <di:waypoint x="1740" y="810" />
-        <di:waypoint x="1795" y="810" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s13_di" bpmnElement="s13">
-        <di:waypoint x="1740" y="720" />
-        <di:waypoint x="1820" y="720" />
+        <di:waypoint x="1740" y="750" />
+        <di:waypoint x="1820" y="750" />
         <di:waypoint x="1820" y="785" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s12_di" bpmnElement="s12">
-        <di:waypoint x="1560" y="835" />
-        <di:waypoint x="1560" y="900" />
-        <di:waypoint x="1640" y="900" />
+        <di:waypoint x="1570" y="835" />
+        <di:waypoint x="1570" y="870" />
+        <di:waypoint x="1640" y="870" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1572" y="878" width="60" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="s11_di" bpmnElement="s11">
-        <di:waypoint x="1585" y="810" />
-        <di:waypoint x="1640" y="810" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1595" y="792" width="37" height="14" />
+          <dc:Bounds x="1580" y="876" width="49" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s10_di" bpmnElement="s10">
-        <di:waypoint x="1560" y="785" />
-        <di:waypoint x="1560" y="720" />
-        <di:waypoint x="1640" y="720" />
+        <di:waypoint x="1570" y="785" />
+        <di:waypoint x="1570" y="750" />
+        <di:waypoint x="1640" y="750" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1573" y="698" width="57" height="14" />
+          <dc:Bounds x="1570" y="716" width="69" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s9_di" bpmnElement="s9">
         <di:waypoint x="1490" y="810" />
-        <di:waypoint x="1535" y="810" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="s7_di" bpmnElement="s7">
-        <di:waypoint x="1148" y="1550" />
-        <di:waypoint x="1240" y="1550" />
+        <di:waypoint x="1545" y="810" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s17_di" bpmnElement="s17">
-        <di:waypoint x="1130" y="1392" />
-        <di:waypoint x="1130" y="1000" />
-        <di:waypoint x="1640" y="1000" />
+        <di:waypoint x="1150" y="1032" />
+        <di:waypoint x="1150" y="990" />
+        <di:waypoint x="1640" y="990" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="s6_di" bpmnElement="s6">
-        <di:waypoint x="1030" y="1505" />
-        <di:waypoint x="1030" y="1550" />
-        <di:waypoint x="1112" y="1550" />
+      <bpmndi:BPMNEdge id="s23_di" bpmnElement="s23">
+        <di:waypoint x="2228" y="810" />
+        <di:waypoint x="2280" y="810" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="s5_di" bpmnElement="s5">
-        <di:waypoint x="1030" y="1455" />
-        <di:waypoint x="1030" y="1410" />
-        <di:waypoint x="1112" y="1410" />
+      <bpmndi:BPMNEdge id="s24_di" bpmnElement="s24">
+        <di:waypoint x="2380" y="810" />
+        <di:waypoint x="2420" y="810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="s25_di" bpmnElement="s25">
+        <di:waypoint x="2520" y="810" />
+        <di:waypoint x="2572" y="810" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s21_di" bpmnElement="s21">
-        <di:waypoint x="2030" y="1480" />
-        <di:waypoint x="1055" y="1480" />
+        <di:waypoint x="2030" y="1120" />
+        <di:waypoint x="1085" y="1120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="s7_di" bpmnElement="s7">
+        <di:waypoint x="1168" y="1190" />
+        <di:waypoint x="1240" y="1190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="s6_di" bpmnElement="s6">
+        <di:waypoint x="1060" y="1145" />
+        <di:waypoint x="1060" y="1190" />
+        <di:waypoint x="1132" y="1190" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="s4_di" bpmnElement="s4">
-        <di:waypoint x="970" y="1480" />
-        <di:waypoint x="1005" y="1480" />
+        <di:waypoint x="970" y="1120" />
+        <di:waypoint x="1035" y="1120" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="as_3_di" bpmnElement="as_3">
-        <di:waypoint x="2315" y="1130" />
-        <di:waypoint x="2315" y="1108" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="as_2_di" bpmnElement="as_2">
-        <di:waypoint x="950" y="1440" />
-        <di:waypoint x="1035" y="1383" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="as_1_di" bpmnElement="as_1">
-        <di:waypoint x="895" y="1440" />
-        <di:waypoint x="875" y="1383" />
+      <bpmndi:BPMNEdge id="s5_di" bpmnElement="s5">
+        <di:waypoint x="1060" y="1095" />
+        <di:waypoint x="1060" y="1050" />
+        <di:waypoint x="1132" y="1050" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_E_di" bpmnElement="Participant_E" isHorizontal="true">
         <dc:Bounds x="30" y="1620" width="3220" height="250" />
@@ -802,7 +714,7 @@
       <bpmndi:BPMNShape id="E_start_di" bpmnElement="E_start">
         <dc:Bounds x="902" y="1727" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="795" y="1720" width="100" height="40" />
+          <dc:Bounds x="795" y="1725" width="100" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="E_gw_di" bpmnElement="E_gw">
@@ -826,18 +738,18 @@
           <dc:Bounds x="2310" y="1713" width="60" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0cbbq85_di" bpmnElement="E1">
-        <dc:Bounds x="960" y="1705" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1yq7orf_di" bpmnElement="E2">
-        <dc:Bounds x="1080" y="1705" width="100" height="80" />
+        <dc:Bounds x="1100" y="1705" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0cbbq85_di" bpmnElement="E1">
+        <dc:Bounds x="970" y="1705" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="e1_di" bpmnElement="e1">
         <di:waypoint x="938" y="1745" />
-        <di:waypoint x="960" y="1745" />
+        <di:waypoint x="970" y="1745" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="e3_di" bpmnElement="e3">
-        <di:waypoint x="1180" y="1745" />
+        <di:waypoint x="1200" y="1745" />
         <di:waypoint x="1925" y="1745" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="e4_di" bpmnElement="e4">
@@ -857,16 +769,13 @@
       <bpmndi:BPMNEdge id="e6_di" bpmnElement="e6">
         <di:waypoint x="2080" y="1813" />
         <di:waypoint x="2080" y="1845" />
-        <di:waypoint x="1010" y="1845" />
-        <di:waypoint x="1010" y="1785" />
+        <di:waypoint x="1020" y="1845" />
+        <di:waypoint x="1020" y="1785" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="e2_di" bpmnElement="e2">
-        <di:waypoint x="1060" y="1745" />
-        <di:waypoint x="1080" y="1745" />
+        <di:waypoint x="1070" y="1745" />
+        <di:waypoint x="1100" y="1745" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="A_emp_di" bpmnElement="A_emp">
-        <dc:Bounds x="1230" y="1650" width="200" height="45" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="da_m1_di" bpmnElement="da_m1">
         <di:waypoint x="260" y="270" />
         <di:waypoint x="260" y="335" />
@@ -876,25 +785,9 @@
         <di:waypoint x="2940" y="310" />
         <di:waypoint x="2940" y="270" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="da_s7_di" bpmnElement="da_s7">
-        <di:waypoint x="2470" y="1210" />
-        <di:waypoint x="2470" y="1250" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="da_s8_di" bpmnElement="da_s8">
-        <di:waypoint x="2500" y="1130" />
-        <di:waypoint x="2520" y="1110" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="da_s6_di" bpmnElement="da_s6">
-        <di:waypoint x="2330" y="1250" />
-        <di:waypoint x="2330" y="1210" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="da_s4_di" bpmnElement="da_s4">
-        <di:waypoint x="1950" y="770" />
-        <di:waypoint x="1950" y="740" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="da_s5_di" bpmnElement="da_s5">
-        <di:waypoint x="1290" y="1510" />
-        <di:waypoint x="1290" y="1195" />
+        <di:waypoint x="1290" y="1230" />
+        <di:waypoint x="1290" y="1265" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="da_s2_di" bpmnElement="da_s2">
         <di:waypoint x="920" y="740" />
@@ -909,36 +802,44 @@
         <di:waypoint x="390" y="552" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="mf2_di" bpmnElement="mf2">
-        <di:waypoint x="660" y="610" />
-        <di:waypoint x="660" y="792" />
+        <di:waypoint x="640" y="610" />
+        <di:waypoint x="640" y="792" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="mf3_di" bpmnElement="mf3">
-        <di:waypoint x="920" y="1520" />
+        <di:waypoint x="920" y="1160" />
         <di:waypoint x="920" y="1727" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="mf4_di" bpmnElement="mf4">
-        <di:waypoint x="1130" y="1705" />
-        <di:waypoint x="1130" y="1568" />
+        <di:waypoint x="1150" y="1705" />
+        <di:waypoint x="1150" y="1208" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="mf5_di" bpmnElement="mf5">
-        <di:waypoint x="2080" y="1520" />
+        <di:waypoint x="2080" y="1160" />
         <di:waypoint x="2080" y="1777" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="mf6_di" bpmnElement="mf6">
-        <di:waypoint x="2210" y="1188" />
+        <di:waypoint x="2210" y="828" />
         <di:waypoint x="2210" y="1677" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="mf7_di" bpmnElement="mf7">
-        <di:waypoint x="2590" y="1152" />
+        <di:waypoint x="2590" y="792" />
         <di:waypoint x="2590" y="610" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="mf8_di" bpmnElement="mf8">
         <di:waypoint x="2820" y="530" />
         <di:waypoint x="2820" y="248" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="as_4_di" bpmnElement="as_4">
-        <di:waypoint x="1180" y="1720" />
-        <di:waypoint x="1230" y="1685" />
+      <bpmndi:BPMNEdge id="da_s6_di" bpmnElement="da_s6">
+        <di:waypoint x="2330" y="890" />
+        <di:waypoint x="2330" y="850" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="da_s7_di" bpmnElement="da_s7">
+        <di:waypoint x="2470" y="850" />
+        <di:waypoint x="2470" y="890" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="da_s8_di" bpmnElement="da_s8">
+        <di:waypoint x="2470" y="770" />
+        <di:waypoint x="2470" y="725" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
