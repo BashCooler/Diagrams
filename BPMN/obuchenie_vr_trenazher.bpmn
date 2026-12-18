@@ -320,7 +320,7 @@
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
       <bpmndi:BPMNShape id="Participant_I_di" bpmnElement="Participant_I" isHorizontal="true">
-        <dc:Bounds x="30" y="360" width="3780" height="290" />
+        <dc:Bounds x="30" y="360" width="3580" height="290" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0ho5knr_di" bpmnElement="I_t3">
@@ -415,7 +415,7 @@
         <di:waypoint x="2650" y="570" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_S_di" bpmnElement="Participant_S" isHorizontal="true">
-        <dc:Bounds x="30" y="650" width="3780" height="720" />
+        <dc:Bounds x="30" y="650" width="3580" height="720" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_d2_di" bpmnElement="S_d2">
@@ -669,7 +669,7 @@
         <di:waypoint x="3142" y="810" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_E_di" bpmnElement="Participant_E" isHorizontal="true">
-        <dc:Bounds x="30" y="1370" width="3780" height="250" />
+        <dc:Bounds x="30" y="1370" width="3580" height="250" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="E_m1_di" bpmnElement="E_m1">
         <dc:Bounds x="2062" y="1472" width="36" height="36" />
@@ -737,7 +737,7 @@
         <di:waypoint x="970" y="1440" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_M_di" bpmnElement="Participant_M" isHorizontal="true">
-        <dc:Bounds x="30" y="70" width="3780" height="290" />
+        <dc:Bounds x="30" y="70" width="3580" height="290" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="M_start_di" bpmnElement="M_start">
         <dc:Bounds x="112" y="172" width="36" height="36" />
