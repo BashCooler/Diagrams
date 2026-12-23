@@ -341,7 +341,7 @@
 		zoom       	100
 		max_height 	28350
 		max_width  	21600
-		origin_x   	1034
+		origin_x   	1033
 		origin_y   	0
 		items      	(list diagram_item_list
 		    (object UseCaseView "Use Case View::Авторизироваться в системе" @1
@@ -567,7 +567,7 @@
 			    default_color 	TRUE)
 			stereotype 	(object SegLabel @12
 			    Parent_View 	@11
-			    location   	(328, 1552)
+			    location   	(328, 1550)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -593,7 +593,7 @@
 			supplier   	@7
 			vertices   	(list Points
 			    (438, 1779)
-			    (457, 1332))
+			    (457, 1329))
 			line_style 	0)
 		    (object ClassView "Class" "Use Case View::Обучаемый" @13
 			ShowCompartmentStereotypes 	TRUE
@@ -625,7 +625,7 @@
 			annotation 	8
 			autoResize 	TRUE)
 		    (object AssociationViewNew "$UNNAMED$0" @14
-			location   	(1103, 1490)
+			location   	(1103, 1489)
 			font       	(object Font
 			    size       	10
 			    face       	"Arial"
@@ -642,27 +642,27 @@
 			roleview_list 	(list RoleViews
 			    (object RoleView "$UNNAMED$1" @15
 				Parent_View 	@14
-				location   	(52, 958)
+				location   	(52, 957)
 				stereotype 	TRUE
 				line_color 	3342489
 				quidu      	"5C2A6930033C"
 				client     	@14
 				supplier   	@6
 				vertices   	(list Points
-				    (1103, 1490)
+				    (1103, 1489)
 				    (1113, 1783))
 				line_style 	0)
 			    (object RoleView "$UNNAMED$2" @16
 				Parent_View 	@14
-				location   	(52, 958)
+				location   	(52, 957)
 				stereotype 	TRUE
 				line_color 	3342489
 				quidu      	"5C2A6930033E"
 				client     	@14
 				supplier   	@13
 				vertices   	(list Points
-				    (1103, 1490)
-				    (1093, 1197))
+				    (1103, 1489)
+				    (1093, 1196))
 				line_style 	0)))
 		    (object AssociationViewNew "$UNNAMED$3" @17
 			location   	(802, 1069)
@@ -924,7 +924,7 @@
 			annotation 	8
 			autoResize 	TRUE)
 		    (object AssociationViewNew "$UNNAMED$9" @32
-			location   	(1922, 1268)
+			location   	(1923, 1268)
 			font       	(object Font
 			    size       	10
 			    face       	"Arial"
@@ -941,27 +941,27 @@
 			roleview_list 	(list RoleViews
 			    (object RoleView "$UNNAMED$10" @33
 				Parent_View 	@32
-				location   	(-535, 760)
+				location   	(-534, 760)
 				stereotype 	TRUE
 				line_color 	3342489
 				quidu      	"5C2A6ADE03A9"
 				client     	@32
 				supplier   	@24
 				vertices   	(list Points
-				    (1922, 1268)
+				    (1923, 1268)
 				    (1849, 1456))
 				line_style 	0)
 			    (object RoleView "$UNNAMED$11" @34
 				Parent_View 	@32
-				location   	(-535, 760)
+				location   	(-534, 760)
 				stereotype 	TRUE
 				line_color 	3342489
 				quidu      	"5C2A6ADE03AB"
 				client     	@32
 				supplier   	@31
 				vertices   	(list Points
-				    (1922, 1268)
-				    (1996, 1081))
+				    (1923, 1268)
+				    (1997, 1080))
 				line_style 	0)))
 		    (object AssociationViewNew "$UNNAMED$12" @35
 			location   	(2309, 1137)
@@ -1041,7 +1041,7 @@
 				supplier   	@31
 				vertices   	(list Points
 				    (2176, 1372)
-				    (2106, 1081))
+				    (2106, 1080))
 				line_style 	0)))
 		    (object InheritView "" @41
 			stereotype 	TRUE
@@ -1051,7 +1051,7 @@
 			supplier   	@2
 			vertices   	(list Points
 			    (2061, 816)
-			    (2061, 532))
+			    (2061, 531))
 			line_style 	0)
 		    (object AssociationViewNew "$UNNAMED$33" @42
 			location   	(1843, 989)
@@ -1235,7 +1235,7 @@
 				supplier   	@48
 				vertices   	(list Points
 				    (2894, 1421)
-				    (2861, 1175))
+				    (2861, 1174))
 				line_style 	0)))
 		    (object InheritView "" @52
 			stereotype 	TRUE
@@ -1248,7 +1248,7 @@
 			    (2118, 394))
 			line_style 	0)
 		    (object AssociationViewNew "$UNNAMED$18" @53
-			location   	(3005, 922)
+			location   	(3004, 922)
 			font       	(object Font
 			    size       	10
 			    face       	"Arial"
@@ -1265,26 +1265,26 @@
 			roleview_list 	(list RoleViews
 			    (object RoleView "$UNNAMED$19" @54
 				Parent_View 	@53
-				location   	(-826, 331)
+				location   	(-827, 331)
 				stereotype 	TRUE
 				line_color 	3342489
 				quidu      	"5C2A6D160129"
 				client     	@53
 				supplier   	@46
 				vertices   	(list Points
-				    (3005, 922)
-				    (3115, 880))
+				    (3004, 922)
+				    (3113, 880))
 				line_style 	0)
 			    (object RoleView "$UNNAMED$20" @55
 				Parent_View 	@53
-				location   	(-826, 331)
+				location   	(-827, 331)
 				stereotype 	TRUE
 				line_color 	3342489
 				quidu      	"5C2A6D16012B"
 				client     	@53
 				supplier   	@48
 				vertices   	(list Points
-				    (3005, 922)
+				    (3004, 922)
 				    (2896, 964))
 				line_style 	0)))
 		    (object AssociationViewNew "$UNNAMED$24" @56
@@ -1366,7 +1366,7 @@
 			supplier   	@47
 			vertices   	(list Points
 			    (2988, 1669)
-			    (3222, 1434))
+			    (3223, 1433))
 			line_style 	0)
 		    (object DependencyView "" @61
 			font       	(object Font
@@ -1406,7 +1406,7 @@
 			client     	@46
 			supplier   	@47
 			vertices   	(list Points
-			    (3379, 940)
+			    (3379, 939)
 			    (3380, 1212))
 			line_style 	0)))))
     root_category 	(object Class_Category "Logical View"
@@ -2056,7 +2056,7 @@
 			supplier   	"Logical View::LevelManager"
 			quidu      	"5C2A676C02A0"))
 		operations 	(list Operations
-		    (object Operation "Press"
+		    (object Operation "OnPressed"
 			quid       	"5C2A80B2007D"
 			concurrency 	"Sequential"
 			opExportControl 	"Public"
@@ -2095,6 +2095,11 @@
 		    (object Operation "IsExtinguished"
 			quid       	"5C2A71AE02AF"
 			result     	"Boolean"
+			concurrency 	"Sequential"
+			opExportControl 	"Public"
+			uid        	0)
+		    (object Operation "OnExtinguished"
+			quid       	"5C2A777E011A"
 			concurrency 	"Sequential"
 			opExportControl 	"Public"
 			uid        	0))
@@ -3950,14 +3955,13 @@
 				supplier   	"electricBox"
 				quidu      	"5C2A67E300DB"
 				messages   	(list Messages
-				    (object Message "Press()"
+				    (object Message "OnPressed( )"
 					quid       	"5C2A68100197"
 					frequency  	"Aperiodic"
 					synchronization 	"Simple"
 					dir        	"FromClientToSupplier"
 					sequence   	"2"
 					ordinal    	5
-					Operation  	"Press( )"
 					quidu      	"5C2A80B2007D"
 					creation   	FALSE)))
 			    (object Link
@@ -5506,7 +5510,7 @@
 		zoom       	100
 		max_height 	28350
 		max_width  	21600
-		origin_x   	316
+		origin_x   	317
 		origin_y   	188
 		items      	(list diagram_item_list
 		    (object ClassView "Class" "Logical View::GameManager" @177
@@ -5540,7 +5544,7 @@
 			quidu      	"5C2A692E0148"
 			compartment 	(object Compartment
 			    Parent_View 	@177
-			    location   	(2285, 664)
+			    location   	(2301, 663)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -5554,7 +5558,7 @@
 			    icon_style 	"Icon"
 			    anchor     	2
 			    nlines     	6
-			    max_width  	572
+			    max_width  	567
 			    justify    	0)
 			width      	158
 			annotation 	8
@@ -5589,7 +5593,7 @@
 			quidu      	"5C2A6C870203"
 			compartment 	(object Compartment
 			    Parent_View 	@178
-			    location   	(3025, 1388)
+			    location   	(3041, 1387)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -5603,7 +5607,7 @@
 			    icon_style 	"Icon"
 			    anchor     	2
 			    nlines     	5
-			    max_width  	375
+			    max_width  	364
 			    justify    	0)
 			width      	230
 			height     	154
@@ -5639,7 +5643,7 @@
 			quidu      	"5C2A6FD50138"
 			compartment 	(object Compartment
 			    Parent_View 	@179
-			    location   	(960, 2458)
+			    location   	(968, 2457)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -5653,7 +5657,7 @@
 			    icon_style 	"Icon"
 			    anchor     	2
 			    nlines     	7
-			    max_width  	428
+			    max_width  	414
 			    justify    	0)
 			height     	154
 			annotation 	8
@@ -5689,7 +5693,7 @@
 			quidu      	"5C2A687601F4"
 			compartment 	(object Compartment
 			    Parent_View 	@180
-			    location   	(881, 1387)
+			    location   	(899, 1386)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -5703,13 +5707,13 @@
 			    icon_style 	"Icon"
 			    anchor     	2
 			    nlines     	7
-			    max_width  	569
+			    max_width  	560
 			    justify    	0)
 			height     	154
 			annotation 	8
 			autoResize 	TRUE)
 		    (object AssociationViewNew "$UNNAMED$79" @181
-			location   	(1181, 1960)
+			location   	(1181, 1953)
 			font       	(object Font
 			    size       	10
 			    face       	"Arial"
@@ -5726,7 +5730,7 @@
 			roleview_list 	(list RoleViews
 			    (object RoleView "$UNNAMED$80" @182
 				Parent_View 	@181
-				location   	(1, 770)
+				location   	(1, 763)
 				font       	(object Font
 				    size       	10
 				    face       	"Arial"
@@ -5743,7 +5747,7 @@
 				client     	@181
 				supplier   	@179
 				vertices   	(list Points
-				    (1181, 1960)
+				    (1181, 1953)
 				    (1182, 2185))
 				line_style 	0
 				label      	(object SegLabel @183
@@ -5770,7 +5774,7 @@
 				    orientation 	0))
 			    (object RoleView "$UNNAMED$81" @184
 				Parent_View 	@181
-				location   	(1, 770)
+				location   	(1, 763)
 				font       	(object Font
 				    size       	10
 				    face       	"Arial"
@@ -5787,12 +5791,12 @@
 				client     	@181
 				supplier   	@180
 				vertices   	(list Points
-				    (1181, 1960)
-				    (1180, 1371))
+				    (1181, 1953)
+				    (1181, 1721))
 				line_style 	0
 				label      	(object SegLabel @185
 				    Parent_View 	@184
-				    location   	(1223, 1786)
+				    location   	(1223, 1773)
 				    font       	(object Font
 					size       	10
 					face       	"Arial"
@@ -5842,7 +5846,7 @@
 			quidu      	"5C2A6A82039A"
 			compartment 	(object Compartment
 			    Parent_View 	@186
-			    location   	(2466, 1389)
+			    location   	(2484, 1388)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -5856,7 +5860,7 @@
 			    icon_style 	"Icon"
 			    anchor     	2
 			    nlines     	4
-			    max_width  	313
+			    max_width  	296
 			    justify    	0)
 			height     	154
 			annotation 	8
@@ -5891,7 +5895,7 @@
 			quidu      	"5C2A685000CB"
 			compartment 	(object Compartment
 			    Parent_View 	@187
-			    location   	(1365, 666)
+			    location   	(1382, 665)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -5905,7 +5909,7 @@
 			    icon_style 	"Icon"
 			    anchor     	2
 			    nlines     	7
-			    max_width  	428
+			    max_width  	416
 			    justify    	0)
 			width      	158
 			annotation 	8
@@ -5941,7 +5945,7 @@
 			quidu      	"5C2A693A038A"
 			compartment 	(object Compartment
 			    Parent_View 	@188
-			    location   	(1874, 1394)
+			    location   	(1891, 1394)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -5955,7 +5959,7 @@
 			    icon_style 	"Icon"
 			    anchor     	2
 			    nlines     	3
-			    max_width  	263
+			    max_width  	250
 			    justify    	0)
 			width      	158
 			annotation 	8
@@ -5968,7 +5972,7 @@
 			supplier   	@177
 			vertices   	(list Points
 			    (2075, 1111)
-			    (2443, 648))
+			    (2300, 831))
 			line_style 	0)
 		    (object AssociationViewNew "$UNNAMED$82" @190
 			location   	(1596, 1189)
@@ -6029,7 +6033,7 @@
 				supplier   	@180
 				vertices   	(list Points
 				    (1596, 1189)
-				    (1254, 1188))
+				    (1254, 1189))
 				line_style 	0
 				label      	(object SegLabel @193
 				    Parent_View 	@192
@@ -6073,7 +6077,7 @@
 				supplier   	@188
 				vertices   	(list Points
 				    (1596, 1189)
-				    (1940, 1188))
+				    (1939, 1189))
 				line_style 	0
 				label      	(object SegLabel @195
 				    Parent_View 	@194
@@ -6133,7 +6137,7 @@
 				supplier   	@186
 				vertices   	(list Points
 				    (2325, 1192)
-				    (2557, 1192))
+				    (2556, 1192))
 				line_style 	0
 				label      	(object SegLabel @198
 				    Parent_View 	@197
@@ -6202,7 +6206,7 @@
 				    height     	54
 				    orientation 	0))))
 		    (object AssociationViewNew "$UNNAMED$88" @201
-			location   	(1886, 970)
+			location   	(1883, 966)
 			font       	(object Font
 			    size       	10
 			    face       	"Arial"
@@ -6219,7 +6223,7 @@
 			roleview_list 	(list RoleViews
 			    (object RoleView "$UNNAMED$89" @202
 				Parent_View 	@201
-				location   	(-132, -222)
+				location   	(-135, -226)
 				font       	(object Font
 				    size       	10
 				    face       	"Arial"
@@ -6236,12 +6240,12 @@
 				client     	@201
 				supplier   	@187
 				vertices   	(list Points
-				    (1886, 970)
-				    (1699, 650))
+				    (1883, 966)
+				    (1799, 821))
 				line_style 	0
 				label      	(object SegLabel @203
 				    Parent_View 	@202
-				    location   	(1861, 824)
+				    location   	(1856, 816)
 				    font       	(object Font
 					size       	10
 					face       	"Arial"
@@ -6263,7 +6267,7 @@
 				    orientation 	1))
 			    (object RoleView "$UNNAMED$90" @204
 				Parent_View 	@201
-				location   	(-132, -222)
+				location   	(-135, -226)
 				font       	(object Font
 				    size       	10
 				    face       	"Arial"
@@ -6280,12 +6284,12 @@
 				client     	@201
 				supplier   	@188
 				vertices   	(list Points
-				    (1886, 970)
-				    (1966, 1110))
+				    (1883, 966)
+				    (1968, 1111))
 				line_style 	0
 				label      	(object SegLabel @205
 				    Parent_View 	@204
-				    location   	(2007, 1071)
+				    location   	(2006, 1070)
 				    font       	(object Font
 					size       	10
 					face       	"Arial"
@@ -6345,7 +6349,7 @@
 			quidu      	"5C2A685F034B"
 			compartment 	(object Compartment
 			    Parent_View 	@207
-			    location   	(2432, 2014)
+			    location   	(2449, 2013)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -6359,7 +6363,7 @@
 			    icon_style 	"Icon"
 			    anchor     	2
 			    nlines     	3
-			    max_width  	366
+			    max_width  	354
 			    justify    	0)
 			width      	230
 			height     	154
@@ -6372,7 +6376,7 @@
 			client     	@186
 			supplier   	@207
 			vertices   	(list Points
-			    (2629, 1373)
+			    (2628, 1579)
 			    (2627, 1739))
 			line_style 	0)
 		    (object ClassView "Class" "Logical View::FireSource" @209
@@ -6405,7 +6409,7 @@
 			quidu      	"5C2A686700EA"
 			compartment 	(object Compartment
 			    Parent_View 	@209
-			    location   	(3014, 2453)
+			    location   	(3034, 2452)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -6418,8 +6422,8 @@
 				default_color 	TRUE)
 			    icon_style 	"Icon"
 			    anchor     	2
-			    nlines     	6
-			    max_width  	391
+			    nlines     	7
+			    max_width  	371
 			    justify    	0)
 			height     	154
 			annotation 	8
@@ -6431,7 +6435,7 @@
 			client     	@178
 			supplier   	@209
 			vertices   	(list Points
-			    (3221, 1372)
+			    (3221, 1626)
 			    (3221, 2180))
 			line_style 	0)
 		    (object UsesView "" @211
@@ -6442,7 +6446,7 @@
 			supplier   	@186
 			vertices   	(list Points
 			    (3178, 2180)
-			    (2731, 1373))
+			    (2781, 1463))
 			line_style 	0)
 		    (object ClassView "Class" "Logical View::LevelManager" @212
 			ShowCompartmentStereotypes 	TRUE
@@ -6474,7 +6478,7 @@
 			quidu      	"5C2A676C02A0"
 			compartment 	(object Compartment
 			    Parent_View 	@212
-			    location   	(1731, 2463)
+			    location   	(1723, 2462)
 			    font       	(object Font
 				size       	10
 				face       	"Arial"
@@ -6488,7 +6492,7 @@
 			    icon_style 	"Icon"
 			    anchor     	2
 			    nlines     	4
-			    max_width  	563
+			    max_width  	554
 			    justify    	0)
 			width      	158
 			annotation 	8
@@ -7245,7 +7249,7 @@
 			    quidu      	"5C2A67510030"
 			    anchor_loc 	1
 			    nlines     	1
-			    max_width  	354
+			    max_width  	356
 			    justify    	0
 			    label      	"LoadLevel(String)"
 			    pctDist    	0.500000
@@ -7287,7 +7291,7 @@
 			    quidu      	"5C2A6761039B"
 			    anchor_loc 	1
 			    nlines     	1
-			    max_width  	251
+			    max_width  	252
 			    justify    	0
 			    label      	"StartLevel()"
 			    pctDist    	0.500000
@@ -7427,7 +7431,7 @@
 			origin     	(1033, 830)
 			terminus   	(2231, 830)
 			ordinal    	4)
-		    (object InterMessView "Press()" @274
+		    (object InterMessView "OnPressed( )" @274
 			location   	(0, 935)
 			font       	(object Font
 			    size       	10
@@ -7455,9 +7459,9 @@
 			    quidu      	"5C2A68100197"
 			    anchor_loc 	1
 			    nlines     	1
-			    max_width  	184
+			    max_width  	295
 			    justify    	0
-			    label      	"Press()"
+			    label      	"OnPressed( )"
 			    pctDist    	0.500000
 			    height     	45
 			    orientation 	0)
@@ -7583,7 +7587,7 @@
 			    quidu      	"5C2A68B4007E"
 			    anchor_loc 	1
 			    nlines     	1
-			    max_width  	159
+			    max_width  	165
 			    justify    	0
 			    label      	"Use()"
 			    pctDist    	0.487663
@@ -7625,7 +7629,7 @@
 			    quidu      	"5C2A68C301D6"
 			    anchor_loc 	1
 			    nlines     	1
-			    max_width  	376
+			    max_width  	379
 			    justify    	0
 			    label      	"UpdateFire(value)"
 			    pctDist    	0.234568
@@ -7709,7 +7713,7 @@
 			    quidu      	"5C2A690C0224"
 			    anchor_loc 	1
 			    nlines     	1
-			    max_width  	682
+			    max_width  	690
 			    justify    	0
 			    label      	
 |Complete("Потушить компьютер")
@@ -8152,7 +8156,7 @@
 			    quidu      	"5C2A67B60109"
 			    anchor_loc 	1
 			    nlines     	1
-			    max_width  	451
+			    max_width  	454
 			    justify    	0
 			    label      	"CompleteLevel(result)"
 			    pctDist    	0.604938
@@ -8194,7 +8198,7 @@
 			    quidu      	"5C2A67CE03C9"
 			    anchor_loc 	1
 			    nlines     	1
-			    max_width  	300
+			    max_width  	308
 			    justify    	0
 			    label      	"SaveResult( )"
 			    pctDist    	1.160000
@@ -8302,7 +8306,7 @@
 			    quidu      	"5C2A7C1401A6"
 			    anchor_loc 	1
 			    nlines     	1
-			    max_width  	316
+			    max_width  	329
 			    justify    	0
 			    label      	"GetTimeLeft( )"
 			    pctDist    	0.500000
@@ -8386,7 +8390,7 @@
 			    quidu      	"5C2A67ED0262"
 			    anchor_loc 	1
 			    nlines     	1
-			    max_width  	291
+			    max_width  	300
 			    justify    	0
 			    label      	"OnPowerOff()"
 			    pctDist    	1.353333
