@@ -106,11 +106,6 @@
     <bpmn:task id="I_t4" name="Проверить результаты обучения">
       <bpmn:incoming>Flow_0zi0tug</bpmn:incoming>
       <bpmn:outgoing>i5</bpmn:outgoing>
-      <bpmn:property id="Property_0nv0acz" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DataInputAssociation_05aba4p">
-        <bpmn:sourceRef>DataStoreReference_02rxpmt</bpmn:sourceRef>
-        <bpmn:targetRef>Property_0nv0acz</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
     </bpmn:task>
     <bpmn:intermediateCatchEvent id="Event_0e2hfkm" name="Результаты готовы">
       <bpmn:incoming>i4</bpmn:incoming>
@@ -121,7 +116,6 @@
     <bpmn:sequenceFlow id="i6" name="Нет" sourceRef="I_gw" targetRef="I_t5" />
     <bpmn:sequenceFlow id="i5" sourceRef="I_t4" targetRef="I_gw" />
     <bpmn:sequenceFlow id="Flow_0zi0tug" sourceRef="Event_0e2hfkm" targetRef="I_t4" />
-    <bpmn:dataStoreReference id="DataStoreReference_02rxpmt" name="Результаты обучения" />
   </bpmn:process>
   <bpmn:process id="Process_S" name="VR-тренажёр (информационная система)" isExecutable="false">
     <bpmn:laneSet id="LaneSet_S" />
@@ -140,7 +134,6 @@
     <bpmn:sequenceFlow id="s10" name="Задача выполнена" sourceRef="G1" targetRef="T_ok" />
     <bpmn:sequenceFlow id="s9" sourceRef="S3" targetRef="G1" />
     <bpmn:sequenceFlow id="s17" sourceRef="Tm" targetRef="T_time" />
-    <bpmn:dataStoreReference id="S_d2" name="Сценарии" dataStoreRef="DS_scen" />
     <bpmn:task id="S4" name="Проверить условие завершения уровня">
       <bpmn:incoming>s18</bpmn:incoming>
       <bpmn:outgoing>s19</bpmn:outgoing>
@@ -152,11 +145,6 @@
     <bpmn:task id="S2" name="Запустить учебный сценарий">
       <bpmn:incoming>s2</bpmn:incoming>
       <bpmn:outgoing>s3</bpmn:outgoing>
-      <bpmn:property id="Property_0hj4nfr" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="da_s2">
-        <bpmn:sourceRef>S_d2</bpmn:sourceRef>
-        <bpmn:targetRef>Property_0hj4nfr</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
     </bpmn:task>
     <bpmn:exclusiveGateway id="G3" name="Тренировка завершена?">
       <bpmn:incoming>s19</bpmn:incoming>
@@ -449,12 +437,6 @@
           <dc:Bounds x="2562" y="515.5" width="58" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DataStoreReference_02rxpmt_di" bpmnElement="DataStoreReference_02rxpmt">
-        <dc:Bounds x="2675" y="415" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2671" y="378" width="58" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="i1_di" bpmnElement="i1">
         <di:waypoint x="408" y="570" />
         <di:waypoint x="450" y="570" />
@@ -502,12 +484,6 @@
       <bpmndi:BPMNShape id="Participant_S_di" bpmnElement="Participant_S" isHorizontal="true">
         <dc:Bounds x="30" y="650" width="3580" height="720" />
         <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_d2_di" bpmnElement="S_d2">
-        <dc:Bounds x="895" y="690" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="895" y="673" width="51" height="14" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0h78ogd_di" bpmnElement="S4">
         <dc:Bounds x="1900" y="770" width="100" height="80" />
@@ -830,14 +806,6 @@
       <bpmndi:BPMNEdge id="da_m2_di" bpmnElement="da_m2">
         <di:waypoint x="3280" y="270" />
         <di:waypoint x="3280" y="230" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DataInputAssociation_05aba4p_di" bpmnElement="DataInputAssociation_05aba4p">
-        <di:waypoint x="2700" y="465" />
-        <di:waypoint x="2700" y="530" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="da_s2_di" bpmnElement="da_s2">
-        <di:waypoint x="920" y="740" />
-        <di:waypoint x="920" y="770" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="da_s1_di" bpmnElement="da_s1">
         <di:waypoint x="780" y="880" />
