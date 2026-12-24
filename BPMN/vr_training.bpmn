@@ -8,7 +8,7 @@
   <bpmn:collaboration id="Collaboration_1">
     <bpmn:participant id="Participant_M" name="Руководитель" processRef="Process_M" />
     <bpmn:participant id="Participant_I" name="Инструктор" processRef="Process_I" />
-    <bpmn:participant id="Participant_S" name="VR-симулятор (информационная система)" processRef="Process_S" />
+    <bpmn:participant id="Participant_S" name="VR-тренажер (информационная система)" processRef="Process_S" />
     <bpmn:participant id="Participant_E" name="Сотрудник" processRef="Process_E" />
     <bpmn:messageFlow id="mf1" sourceRef="M_t2" targetRef="I_start" />
     <bpmn:messageFlow id="mf2" sourceRef="I_t2" targetRef="S_start" />
